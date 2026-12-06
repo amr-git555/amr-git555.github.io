@@ -1,0 +1,2075 @@
+<!DOCTYPE html>
+<html lang="en" class="dark scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Alupana Murali Reddy | VLSI, IC Design &amp; Embedded IoT Portfolio</title>
+  <meta name="description" content="Interactive engineering portfolio of Alupana Murali Reddy — GATE 2026 Qualified ECE undergraduate, IIT Bhubaneswar IC Design Research Intern, VLSI &amp; Embedded IoT Engineer." />
+
+  <!-- Google Fonts: Space Grotesk, Inter, JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+            display: ['Space Grotesk', 'Inter', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          },
+          colors: {
+            obsidian: {
+              950: '#060913',
+              900: '#0a0f1e',
+              850: '#0c1324',
+              800: '#111a30',
+              700: '#1a2642',
+            },
+            cyanx: '#00e5ff',
+            emeraldx: '#10b981',
+            amberx: '#f59e0b',
+            violetx: '#8b5cf6',
+          },
+        },
+      },
+    };
+  </script>
+
+  <!-- Lucide Icons CDN -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <!-- Custom Semiconductor Design System & Animations -->
+  <style>
+    :root {
+      --bg-base: #f4f7fb;
+      --card-bg: rgba(255, 255, 255, 0.84);
+      --card-border: rgba(15, 23, 42, 0.10);
+      --spotlight-color: rgba(0, 180, 216, 0.14);
+      --cyan-glow: rgba(0, 180, 216, 0.25);
+    }
+
+    html.dark {
+      --bg-base: #060913;
+      --card-bg: rgba(12, 19, 36, 0.78);
+      --card-border: rgba(148, 163, 184, 0.14);
+      --spotlight-color: rgba(0, 229, 255, 0.16);
+      --cyan-glow: rgba(0, 229, 255, 0.30);
+    }
+
+    body {
+      background-color: var(--bg-base);
+      transition: background-color 0.35s ease, color 0.35s ease;
+    }
+
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: transparent;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: rgba(100, 116, 139, 0.35);
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: rgba(0, 229, 255, 0.55);
+    }
+
+    /* Glass Card + Cursor Spotlight + 3D Tilt */
+    .glass-card {
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+    }
+
+    .tilt-card {
+      position: relative;
+      overflow: hidden;
+      transform-style: preserve-3d;
+      transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .tilt-card::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      opacity: 0;
+      transition: opacity 0.3s ease;
+      background: radial-gradient(
+        420px circle at var(--mx, 50%) var(--my, 50%),
+        var(--spotlight-color),
+        transparent 62%
+      );
+      z-index: 0;
+    }
+
+    .tilt-card:hover::before {
+      opacity: 1;
+    }
+
+    .tilt-card > * {
+      position: relative;
+      z-index: 1;
+    }
+
+    /* Animated Gradient Name */
+    @keyframes gradientFlow {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+    .animate-gradient-text {
+      background-size: 220% 220%;
+      animation: gradientFlow 6s ease infinite;
+    }
+
+    /* Typewriter Cursor */
+    @keyframes blinkCursor {
+      0%, 49% { opacity: 1; }
+      50%, 100% { opacity: 0; }
+    }
+    .type-cursor {
+      display: inline-block;
+      width: 2px;
+      height: 1.15em;
+      background-color: #00e5ff;
+      vertical-align: -0.15em;
+      margin-left: 3px;
+      animation: blinkCursor 0.9s infinite;
+    }
+
+    /* Staggered Scroll Reveal */
+    .reveal {
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1), transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .reveal.reveal-scale {
+      transform: scale(0.96) translateY(16px);
+    }
+    .reveal.is-visible {
+      opacity: 1;
+      transform: none;
+    }
+
+    /* Glowing Timeline Trace */
+    .timeline-trace {
+      background: linear-gradient(180deg, #00e5ff 0%, #10b981 52%, #f59e0b 100%);
+      box-shadow: 0 0 16px rgba(0, 229, 255, 0.45);
+    }
+
+    /* Animated Skill Progress Bar */
+    .skill-bar-fill {
+      width: 0%;
+      transition: width 1.15s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    /* LED Glow for ALU Simulator */
+    .led-on-cyan {
+      background: radial-gradient(circle at 35% 35%, #a5f3fc, #00e5ff 60%, #0284c7 100%);
+      box-shadow: 0 0 14px rgba(0, 229, 255, 0.8), inset 0 0 4px rgba(255, 255, 255, 0.8);
+    }
+    .led-on-emerald {
+      background: radial-gradient(circle at 35% 35%, #a7f3d0, #10b981 60%, #047857 100%);
+      box-shadow: 0 0 14px rgba(16, 185, 129, 0.8), inset 0 0 4px rgba(255, 255, 255, 0.8);
+    }
+    .led-on-amber {
+      background: radial-gradient(circle at 35% 35%, #fde68a, #f59e0b 60%, #b45309 100%);
+      box-shadow: 0 0 14px rgba(245, 158, 11, 0.8), inset 0 0 4px rgba(255, 255, 255, 0.8);
+    }
+    .led-off {
+      background: rgba(100, 116, 139, 0.28);
+      box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.45);
+    }
+
+    /* Shimmer Loader for Modal */
+    @keyframes shimmer {
+      0% { background-position: -200% 0; }
+      100% { background-position: 200% 0; }
+    }
+    .shimmer-box {
+      background: linear-gradient(90deg, rgba(148,163,184,0.08) 25%, rgba(0,229,255,0.16) 50%, rgba(148,163,184,0.08) 75%);
+      background-size: 200% 100%;
+      animation: shimmer 1.6s infinite linear;
+    }
+
+    /* Respect Reduced Motion */
+    @media (prefers-reduced-motion: reduce) {
+      .reveal, .tilt-card, .skill-bar-fill {
+        transition: none !important;
+        animation: none !important;
+        opacity: 1 !important;
+        transform: none !important;
+      }
+      .animate-gradient-text, .type-cursor {
+        animation: none !important;
+      }
+    }
+  </style>
+</head>
+
+<body class="text-slate-900 dark:text-slate-100 font-sans antialiased selection:bg-cyan-400/30 selection:text-cyan-200 overflow-x-hidden">
+
+  <!-- Full-Viewport Interactive HTML5 Canvas PCB Circuit Background -->
+  <canvas id="pcb-canvas" aria-hidden="true" class="fixed inset-0 -z-10 w-full h-full pointer-events-none"></canvas>
+
+  <!-- Subtle Ambient Radial Glows -->
+  <div aria-hidden="true" class="fixed inset-0 -z-10 pointer-events-none overflow-hidden">
+    <div class="absolute -top-44 -left-36 w-[36rem] h-[36rem] rounded-full bg-cyan-500/10 dark:bg-cyan-500/12 blur-3xl"></div>
+    <div class="absolute top-1/3 -right-44 w-[32rem] h-[32rem] rounded-full bg-violet-500/10 dark:bg-violet-500/12 blur-3xl"></div>
+    <div class="absolute bottom-0 left-1/4 w-[28rem] h-[28rem] rounded-full bg-emerald-500/8 dark:bg-emerald-500/10 blur-3xl"></div>
+  </div>
+
+  <!-- =================================================================== -->
+  <!-- STICKY GLASS NAVBAR + SCROLL PROGRESS BUS                           -->
+  <!-- =================================================================== -->
+  <header class="sticky top-0 z-40 w-full border-b border-slate-200/80 dark:border-slate-800/80 bg-white/80 dark:bg-obsidian-950/80 backdrop-blur-xl transition-colors duration-300">
+    <!-- Glowing Top Scroll Progress Bus -->
+    <div class="h-[2.5px] w-full bg-slate-200/50 dark:bg-slate-800/70 overflow-hidden">
+      <div id="scroll-progress-bar" class="h-full w-0 bg-gradient-to-r from-cyan-400 via-emerald-400 to-violet-500 shadow-[0_0_12px_#00e5ff] transition-[width] duration-75"></div>
+    </div>
+
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-16 md:h-[72px]">
+        <!-- Brand Monogram -->
+        <a href="#hero" class="group flex items-center gap-3 rounded-xl p-1 focus:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400">
+          <div class="relative flex items-center justify-center w-10 h-10 rounded-xl bg-gradient-to-br from-cyan-400 via-sky-500 to-emerald-400 text-obsidian-950 font-display font-bold text-sm tracking-tight shadow-[0_0_20px_rgba(0,229,255,0.35)] group-hover:scale-105 transition-transform">
+            AMR
+            <span class="absolute -bottom-0.5 -right-0.5 w-2.5 h-2.5 rounded-full bg-amber-400 ring-2 ring-white dark:ring-obsidian-950"></span>
+          </div>
+          <div class="flex flex-col">
+            <span class="font-display font-bold text-base tracking-tight text-slate-900 dark:text-white leading-tight">Murali Reddy</span>
+            <span class="font-mono text-[11px] text-cyan-700 dark:text-cyan-400 tracking-wide">VLSI &bull; IC &bull; IoT</span>
+          </div>
+        </a>
+
+        <!-- Desktop Scrollspy Navigation -->
+        <nav aria-label="Primary Navigation" class="hidden xl:flex items-center gap-1">
+          <a href="#hero" data-nav="hero" class="nav-link px-3 py-2 rounded-lg text-sm font-medium text-slate-600 dark:text-slate-300 hover:text-cyan-600 dark:hover:text-cyan-300 transition-colors">Overview</a>
+          <a href="#timeline" data-nav="timeline" class="nav-link px-3 py-2 rounded-lg text-sm font-medium text-slate-600 dark:text-slate-300 hover:text-cyan-600 dark:hover:text-cyan-300 transition-colors">Experience</a>
+          <a href="#projects" data-nav="projects" class="nav-link px-3 py-2 rounded-lg text-sm font-medium text-slate-600 dark:text-slate-300 hover:text-cyan-600 dark:hover:text-cyan-300 transition-colors">Projects &amp; ALU</a>
+          <a href="#skills" data-nav="skills" class="nav-link px-3 py-2 rounded-lg text-sm font-medium text-slate-600 dark:text-slate-300 hover:text-cyan-600 dark:hover:text-cyan-300 transition-colors">Skills</a>
+          <a href="#awards" data-nav="awards" class="nav-link px-3 py-2 rounded-lg text-sm font-medium text-slate-600 dark:text-slate-300 hover:text-cyan-600 dark:hover:text-cyan-300 transition-colors">Awards</a>
+          <a href="#vault" data-nav="vault" class="nav-link px-3 py-2 rounded-lg text-sm font-medium text-slate-600 dark:text-slate-300 hover:text-cyan-600 dark:hover:text-cyan-300 transition-colors">Doc Vault</a>
+          <a href="#contact" data-nav="contact" class="nav-link px-3 py-2 rounded-lg text-sm font-medium text-slate-600 dark:text-slate-300 hover:text-cyan-600 dark:hover:text-cyan-300 transition-colors">Contact</a>
+        </nav>
+
+        <!-- Right Controls -->
+        <div class="flex items-center gap-2 sm:gap-2.5">
+          <a
+            href="#vault"
+            class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-cyan-500/15 hover:bg-cyan-500/25 text-cyan-800 dark:text-cyan-300 border border-cyan-500/35 transition-all"
+          >
+            <i data-lucide="folder-kanban" class="w-4 h-4"></i>
+            <span>Resume Vault</span>
+          </a>
+
+          <!-- Theme Toggle -->
+          <button
+            id="theme-toggle"
+            type="button"
+            aria-label="Toggle Dark and Light Mode"
+            class="inline-flex items-center justify-center w-10 h-10 rounded-xl border border-slate-200 dark:border-slate-700/80 bg-slate-100 dark:bg-obsidian-850 text-slate-700 dark:text-amber-300 hover:border-cyan-400 transition-all"
+          >
+            <i data-lucide="sun" class="w-4 h-4 hidden dark:block"></i>
+            <i data-lucide="moon" class="w-4 h-4 block dark:hidden"></i>
+          </button>
+
+          <!-- Mobile Menu Button -->
+          <button
+            id="mobile-menu-btn"
+            type="button"
+            aria-label="Toggle Navigation Menu"
+            aria-expanded="false"
+            class="xl:hidden inline-flex items-center justify-center w-10 h-10 rounded-xl border border-slate-200 dark:border-slate-700/80 bg-slate-100 dark:bg-obsidian-850 text-slate-700 dark:text-slate-200 hover:border-cyan-400 transition-all"
+          >
+            <i data-lucide="menu" id="mobile-icon-open" class="w-5 h-5"></i>
+            <i data-lucide="x" id="mobile-icon-close" class="w-5 h-5 hidden"></i>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Mobile Navigation Drawer -->
+    <div id="mobile-menu" class="hidden xl:hidden border-t border-slate-200 dark:border-slate-800 bg-white/95 dark:bg-obsidian-950/95 backdrop-blur-xl">
+      <nav aria-label="Mobile Navigation" class="max-w-7xl mx-auto px-4 py-4 grid grid-cols-2 gap-2">
+        <a href="#hero" class="mobile-nav-link px-3.5 py-2.5 rounded-xl text-sm font-medium text-slate-700 dark:text-slate-200 hover:bg-cyan-500/10 hover:text-cyan-600 dark:hover:text-cyan-300">Overview</a>
+        <a href="#timeline" class="mobile-nav-link px-3.5 py-2.5 rounded-xl text-sm font-medium text-slate-700 dark:text-slate-200 hover:bg-cyan-500/10 hover:text-cyan-600 dark:hover:text-cyan-300">Experience</a>
+        <a href="#projects" class="mobile-nav-link px-3.5 py-2.5 rounded-xl text-sm font-medium text-slate-700 dark:text-slate-200 hover:bg-cyan-500/10 hover:text-cyan-600 dark:hover:text-cyan-300">Projects &amp; ALU</a>
+        <a href="#skills" class="mobile-nav-link px-3.5 py-2.5 rounded-xl text-sm font-medium text-slate-700 dark:text-slate-200 hover:bg-cyan-500/10 hover:text-cyan-600 dark:hover:text-cyan-300">Skills</a>
+        <a href="#awards" class="mobile-nav-link px-3.5 py-2.5 rounded-xl text-sm font-medium text-slate-700 dark:text-slate-200 hover:bg-cyan-500/10 hover:text-cyan-600 dark:hover:text-cyan-300">Awards</a>
+        <a href="#vault" class="mobile-nav-link px-3.5 py-2.5 rounded-xl text-sm font-medium text-slate-700 dark:text-slate-200 hover:bg-cyan-500/10 hover:text-cyan-600 dark:hover:text-cyan-300">Doc Vault</a>
+        <a href="#contact" class="mobile-nav-link col-span-2 px-3.5 py-2.5 rounded-xl text-sm font-semibold text-center bg-cyan-500/15 text-cyan-800 dark:text-cyan-300">Contact Me</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- =================================================================== -->
+    <!-- 1. HERO SECTION + LIVE 180nm CMOS OSCILLOSCOPE TELEMETRY            -->
+    <!-- =================================================================== -->
+    <section id="hero" class="relative pt-10 pb-16 sm:pt-14 sm:pb-20 lg:pt-20 lg:pb-24">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+
+          <!-- Left Column: Identity, Typewriter, Summary & Actions -->
+          <div class="lg:col-span-7 space-y-6">
+            <!-- Pulsing Status Pill -->
+            <div class="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full border border-emerald-500/35 bg-emerald-500/10 text-emerald-800 dark:text-emerald-300 text-xs font-mono font-medium">
+              <span class="relative flex h-2.5 w-2.5 shrink-0">
+                <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
+                <span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-emerald-500"></span>
+              </span>
+              <span>Open to Entry-Level VLSI, Hardware &amp; Embedded Roles</span>
+            </div>
+
+            <!-- Name & Typewriter Subtitle -->
+            <div class="space-y-3">
+              <h1 class="font-display font-bold text-4xl sm:text-5xl lg:text-[3.5rem] tracking-tight text-slate-900 dark:text-white leading-[1.06]">
+                Alupana <span class="animate-gradient-text bg-gradient-to-r from-cyan-400 via-emerald-400 to-violet-400 bg-clip-text text-transparent">Murali Reddy</span>
+              </h1>
+              <div class="min-h-[2rem] flex items-center font-mono text-sm sm:text-base lg:text-lg font-semibold text-cyan-700 dark:text-cyan-300">
+                <span class="text-slate-400 dark:text-slate-500 mr-2">&gt;_</span>
+                <span id="typewriter-text">VLSI &amp; Analog/Digital IC Design</span><span class="type-cursor" aria-hidden="true"></span>
+              </div>
+            </div>
+
+            <!-- Concise Engineering Summary -->
+            <p class="text-sm sm:text-base lg:text-[17px] text-slate-600 dark:text-slate-300 leading-relaxed max-w-2xl">
+              <strong class="text-slate-900 dark:text-white">GATE 2026 Qualified</strong> ECE undergraduate (<strong class="text-slate-900 dark:text-white">8.87 CGPA</strong>) at Vignan's Institute of Information Technology and <strong class="text-slate-900 dark:text-white">IIT Bhubaneswar</strong> IC Design Research Intern. Skilled in <strong class="text-slate-900 dark:text-white">Cadence Virtuoso (180nm GPDK)</strong>, Verilog HDL, KiCad PCB design, Arduino/Embedded Systems, C++, C, and Python.
+            </p>
+
+            <!-- Primary CTAs -->
+            <div class="flex flex-wrap items-center gap-3 pt-1">
+              <a
+                href="#vault"
+                class="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl text-sm font-semibold bg-gradient-to-r from-cyan-400 to-emerald-400 hover:from-cyan-300 hover:to-emerald-300 text-obsidian-950 shadow-[0_0_24px_rgba(0,229,255,0.32)] transition-all"
+              >
+                <i data-lucide="folder-check" class="w-4 h-4"></i>
+                Explore Document Vault
+              </a>
+              <button
+                type="button"
+                onclick="openDocModalById('resume-core')"
+                class="inline-flex items-center justify-center gap-2 px-4 py-3 rounded-xl text-sm font-semibold glass-card text-slate-900 dark:text-slate-100 hover:border-cyan-400/70 transition-all"
+              >
+                <i data-lucide="file-text" class="w-4 h-4 text-cyan-500"></i>
+                Preview Core Resume
+              </button>
+              <button
+                type="button"
+                onclick="openDocModalById('resume-iot')"
+                class="inline-flex items-center justify-center gap-2 px-4 py-3 rounded-xl text-sm font-semibold glass-card text-slate-900 dark:text-slate-100 hover:border-emerald-400/70 transition-all"
+              >
+                <i data-lucide="cpu" class="w-4 h-4 text-emerald-500"></i>
+                Preview IoT Resume
+              </button>
+            </div>
+
+            <!-- Quick Social & One-Click Copy Contact Pills -->
+            <div class="flex flex-wrap items-center gap-2 pt-1">
+              <a
+                href="https://www.linkedin.com/in/alupana-murali-reddy-137ba3298"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl glass-card text-xs font-medium text-slate-700 dark:text-slate-300 hover:text-cyan-600 dark:hover:text-cyan-300 hover:border-cyan-400/60 transition-all"
+              >
+                <i data-lucide="linkedin" class="w-3.5 h-3.5"></i> LinkedIn
+              </a>
+              <a
+                href="https://github.com/amr-git555"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl glass-card text-xs font-medium text-slate-700 dark:text-slate-300 hover:text-cyan-600 dark:hover:text-cyan-300 hover:border-cyan-400/60 transition-all"
+              >
+                <i data-lucide="github" class="w-3.5 h-3.5"></i> GitHub
+              </a>
+              <a
+                href="https://leetcode.com/u/amr143india/"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl glass-card text-xs font-medium text-slate-700 dark:text-slate-300 hover:text-amber-600 dark:hover:text-amber-300 hover:border-amber-400/60 transition-all"
+              >
+                <i data-lucide="terminal" class="w-3.5 h-3.5"></i> LeetCode
+              </a>
+              <button
+                type="button"
+                onclick="copyText('alupanamuralireddy@gmail.com', 'Email copied: alupanamuralireddy@gmail.com')"
+                class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl glass-card text-xs font-medium text-slate-700 dark:text-slate-300 hover:text-cyan-600 dark:hover:text-cyan-300 hover:border-cyan-400/60 transition-all"
+              >
+                <i data-lucide="mail" class="w-3.5 h-3.5"></i> alupanamuralireddy@gmail.com
+              </button>
+              <button
+                type="button"
+                onclick="copyText('+91 6301170237', 'Phone copied: +91 6301170237')"
+                class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl glass-card text-xs font-mono font-medium text-slate-700 dark:text-slate-300 hover:text-emerald-600 dark:hover:text-emerald-300 hover:border-emerald-400/60 transition-all"
+              >
+                <i data-lucide="phone" class="w-3.5 h-3.5"></i> +91 6301170237
+              </button>
+            </div>
+          </div>
+
+          <!-- Right Column: Live 180nm GPDK CMOS Oscilloscope Telemetry Panel -->
+          <div class="lg:col-span-5">
+            <div class="glass-card tilt-card rounded-3xl p-5 sm:p-6 shadow-2xl border-cyan-500/25">
+              <!-- Telemetry Header -->
+              <div class="flex items-center justify-between gap-2 pb-3.5 mb-4 border-b border-slate-200/80 dark:border-slate-700/70">
+                <div class="flex items-center gap-2">
+                  <span class="w-2.5 h-2.5 rounded-full bg-emerald-400 animate-pulse"></span>
+                  <span class="font-mono text-xs font-semibold uppercase tracking-wider text-slate-800 dark:text-cyan-300">GPDK180 // TRANSIENT SCOPE</span>
+                </div>
+                <span class="font-mono text-[11px] px-2 py-0.5 rounded-md bg-cyan-500/15 text-cyan-800 dark:text-cyan-300 border border-cyan-500/30">VDD 1.8V</span>
+              </div>
+
+              <!-- Interactive Frequency Selector -->
+              <div class="flex items-center justify-between gap-2 mb-3">
+                <span class="font-mono text-[11px] text-slate-500 dark:text-slate-400">CLK FREQ:</span>
+                <div class="flex items-center gap-1.5" role="group" aria-label="Oscilloscope Frequency Selector">
+                  <button type="button" data-freq="100" class="scope-freq-btn px-2.5 py-1 rounded-lg font-mono text-[11px] font-semibold bg-cyan-400 text-obsidian-950 shadow-[0_0_12px_rgba(0,229,255,0.4)] transition-all">100 MHz</button>
+                  <button type="button" data-freq="500" class="scope-freq-btn px-2.5 py-1 rounded-lg font-mono text-[11px] font-semibold bg-slate-200/70 dark:bg-obsidian-900 text-slate-700 dark:text-slate-300 border border-slate-300 dark:border-slate-700 hover:border-cyan-400 transition-all">500 MHz</button>
+                  <button type="button" data-freq="1000" class="scope-freq-btn px-2.5 py-1 rounded-lg font-mono text-[11px] font-semibold bg-slate-200/70 dark:bg-obsidian-900 text-slate-700 dark:text-slate-300 border border-slate-300 dark:border-slate-700 hover:border-amber-400 transition-all">1 GHz</button>
+                </div>
+              </div>
+
+              <!-- Live Canvas Oscilloscope -->
+              <div class="relative rounded-2xl bg-obsidian-950 border border-slate-800 overflow-hidden">
+                <canvas id="scope-canvas" class="block w-full h-[215px]"></canvas>
+                <!-- Legend Overlay -->
+                <div class="absolute top-2.5 left-3 flex flex-wrap items-center gap-3 font-mono text-[10px]">
+                  <span class="inline-flex items-center gap-1 text-cyan-300"><span class="w-2 h-0.5 bg-cyan-400"></span>VIN (CLK)</span>
+                  <span class="inline-flex items-center gap-1 text-emerald-300"><span class="w-2 h-0.5 bg-emerald-400"></span>VOUT (CMOS INV)</span>
+                  <span class="inline-flex items-center gap-1 text-amber-300"><span class="w-2 h-0.5 border-b border-dashed border-amber-400"></span>Vth ~900mV</span>
+                </div>
+                <div id="scope-overshoot-badge" class="hidden absolute bottom-2.5 right-3 px-2 py-0.5 rounded bg-amber-500/20 border border-amber-400/50 font-mono text-[10px] text-amber-300">
+                  CL=1pF Overshoot Active
+                </div>
+              </div>
+
+              <!-- IIT Bhubaneswar Research Telemetry Specs -->
+              <div class="grid grid-cols-3 gap-2.5 mt-4">
+                <div class="rounded-xl bg-slate-100/80 dark:bg-obsidian-900/90 border border-slate-200 dark:border-slate-700/70 p-2.5 text-center">
+                  <p class="font-mono text-[10px] text-slate-500 dark:text-slate-400">LOAD CAP</p>
+                  <p class="font-mono text-xs sm:text-sm font-bold text-cyan-700 dark:text-cyan-300 mt-0.5">CL = 1 pF</p>
+                </div>
+                <div class="rounded-xl bg-slate-100/80 dark:bg-obsidian-900/90 border border-slate-200 dark:border-slate-700/70 p-2.5 text-center">
+                  <p class="font-mono text-[10px] text-slate-500 dark:text-slate-400">SIZING RATIO</p>
+                  <p class="font-mono text-xs sm:text-sm font-bold text-emerald-700 dark:text-emerald-300 mt-0.5">Wp/Wn = 3.7</p>
+                </div>
+                <div class="rounded-xl bg-slate-100/80 dark:bg-obsidian-900/90 border border-slate-200 dark:border-slate-700/70 p-2.5 text-center">
+                  <p class="font-mono text-[10px] text-slate-500 dark:text-slate-400">THRESHOLD</p>
+                  <p class="font-mono text-xs sm:text-sm font-bold text-amber-700 dark:text-amber-300 mt-0.5">Vth ≈ 900mV</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- 2. ANIMATED METRICS STRIP                                           -->
+    <!-- =================================================================== -->
+    <section aria-label="Key Engineering Metrics" class="py-6 sm:py-8">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid grid-cols-2 lg:grid-cols-4 gap-4">
+          <!-- Metric 1 -->
+          <div class="reveal reveal-scale glass-card tilt-card rounded-2xl p-5 text-center border-cyan-500/20">
+            <p class="font-display font-bold text-3xl sm:text-4xl text-cyan-600 dark:text-cyan-400">
+              <span class="counter" data-target="8.87" data-decimals="2">0.00</span><span class="text-lg font-mono text-slate-500 dark:text-slate-400">/10</span>
+            </p>
+            <p class="font-mono text-xs uppercase tracking-wider text-slate-600 dark:text-slate-300 mt-1.5">B.Tech ECE CGPA</p>
+          </div>
+          <!-- Metric 2 -->
+          <div class="reveal reveal-scale glass-card tilt-card rounded-2xl p-5 text-center border-emerald-500/20" style="transition-delay: 80ms;">
+            <p class="font-display font-bold text-3xl sm:text-4xl text-emerald-600 dark:text-emerald-400">
+              <span class="counter" data-target="500" data-decimals="0">0</span>+
+            </p>
+            <p class="font-mono text-xs uppercase tracking-wider text-slate-600 dark:text-slate-300 mt-1.5">DSA Problems Solved</p>
+          </div>
+          <!-- Metric 3 -->
+          <div class="reveal reveal-scale glass-card tilt-card rounded-2xl p-5 text-center border-amber-500/20" style="transition-delay: 160ms;">
+            <p class="font-display font-bold text-3xl sm:text-4xl text-amber-600 dark:text-amber-400">
+              <span class="counter" data-target="93" data-decimals="0">0</span>%
+            </p>
+            <p class="font-mono text-xs uppercase tracking-wider text-slate-600 dark:text-slate-300 mt-1.5">NPTEL IoT Gold (Top 5%)</p>
+          </div>
+          <!-- Metric 4 -->
+          <div class="reveal reveal-scale glass-card tilt-card rounded-2xl p-5 text-center border-violet-500/20" style="transition-delay: 240ms;">
+            <p class="font-display font-bold text-2xl sm:text-3xl text-violet-600 dark:text-violet-400 pt-1">
+              GATE <span class="counter" data-target="2026" data-decimals="0">2026</span>
+            </p>
+            <p class="font-mono text-xs uppercase tracking-wider text-slate-600 dark:text-slate-300 mt-2">Qualified (ECE)</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- 3. RESEARCH EXPERIENCE & EDUCATION TIMELINE                         -->
+    <!-- =================================================================== -->
+    <section id="timeline" class="py-16 sm:py-22 border-t border-slate-200/70 dark:border-slate-800/80">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="reveal mb-12">
+          <p class="font-mono text-xs font-semibold uppercase tracking-widest text-cyan-700 dark:text-cyan-400">01 // Experience &amp; Academic Track</p>
+          <h2 class="font-display font-bold text-3xl sm:text-4xl text-slate-900 dark:text-white mt-2">Research Internship &amp; Education Timeline</h2>
+        </div>
+
+        <!-- Glowing Vertical Trace Timeline -->
+        <div class="relative pl-7 sm:pl-10 space-y-8">
+          <div aria-hidden="true" class="timeline-trace absolute left-2.5 sm:left-3.5 top-2 bottom-2 w-[3px] rounded-full"></div>
+
+          <!-- Item 1: IIT Bhubaneswar -->
+          <article class="reveal relative glass-card tilt-card rounded-3xl p-6 sm:p-8 shadow-xl">
+            <span class="absolute -left-[27px] sm:-left-[35px] top-8 w-4 h-4 rounded-full bg-cyan-400 ring-4 ring-white dark:ring-obsidian-950 shadow-[0_0_14px_#00e5ff]"></span>
+            <div class="flex flex-col lg:flex-row lg:items-start justify-between gap-4 pb-5 border-b border-slate-200/80 dark:border-slate-700/70">
+              <div>
+                <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-cyan-500/15 border border-cyan-500/30 font-mono text-xs font-semibold text-cyan-800 dark:text-cyan-300 mb-2">
+                  <i data-lucide="flask-conical" class="w-3.5 h-3.5"></i> Research Intern
+                </span>
+                <h3 class="font-display font-bold text-xl sm:text-2xl text-slate-900 dark:text-white">Indian Institute of Technology (IIT) Bhubaneswar</h3>
+                <p class="text-sm sm:text-base font-medium text-cyan-700 dark:text-cyan-300 mt-1">School of Electrical &amp; Computer Sciences &bull; Supervised by Prof. Vijay Shankar Pasupureddi</p>
+              </div>
+              <div class="flex flex-wrap lg:flex-col lg:items-end gap-2 shrink-0 font-mono text-xs">
+                <span class="px-3 py-1 rounded-lg bg-slate-100 dark:bg-obsidian-900 border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200">May 2026 &ndash; Jul 2026</span>
+                <span class="px-3 py-1 rounded-lg bg-slate-100 dark:bg-obsidian-900 border border-slate-200 dark:border-slate-700 text-slate-500 dark:text-slate-400">Bhubaneswar, Odisha</span>
+              </div>
+            </div>
+            <p class="mt-5 text-sm sm:text-base text-slate-600 dark:text-slate-300 leading-relaxed">
+              Worked on <strong class="text-slate-900 dark:text-white">Design of Basic Analog and Digital Integrated Circuits</strong> using <strong class="text-slate-900 dark:text-white">Cadence Virtuoso</strong> and <strong class="text-slate-900 dark:text-white">gpdk180 (180nm CMOS)</strong>. Designed and analyzed CMOS Inverter, NAND, NOR, XOR, and XNOR gates with DC &amp; transient simulations up to <strong class="text-slate-900 dark:text-white">1 GHz</strong> under <strong class="text-slate-900 dark:text-white">1 pF</strong> capacitive loads, optimizing PMOS/NMOS sizing for symmetric ~900 mV switching thresholds and resolving overshoot/glitches.
+            </p>
+            <div class="flex flex-wrap items-center gap-3 mt-6">
+              <button
+                type="button"
+                onclick="openDocModalById('iit-cert')"
+                class="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl text-xs font-semibold bg-cyan-400 hover:bg-cyan-300 text-obsidian-950 transition-colors"
+              >
+                <i data-lucide="award" class="w-3.5 h-3.5"></i> Preview IIT Certificate
+              </button>
+              <button
+                type="button"
+                onclick="openDocModalById('iit-report')"
+                class="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl text-xs font-semibold bg-emerald-500/15 hover:bg-emerald-500/25 text-emerald-800 dark:text-emerald-300 border border-emerald-500/35 transition-colors"
+              >
+                <i data-lucide="file-spreadsheet" class="w-3.5 h-3.5"></i> Preview Analog CMOS Report
+              </button>
+            </div>
+          </article>
+
+          <!-- Item 2: VIIT B.Tech -->
+          <article class="reveal relative glass-card tilt-card rounded-3xl p-6 sm:p-8 shadow-lg">
+            <span class="absolute -left-[27px] sm:-left-[35px] top-8 w-4 h-4 rounded-full bg-emerald-400 ring-4 ring-white dark:ring-obsidian-950 shadow-[0_0_14px_#10b981]"></span>
+            <div class="flex flex-col lg:flex-row lg:items-start justify-between gap-4">
+              <div>
+                <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-500/15 border border-emerald-500/30 font-mono text-xs font-semibold text-emerald-800 dark:text-emerald-300 mb-2">
+                  <i data-lucide="graduation-cap" class="w-3.5 h-3.5"></i> Undergraduate Degree
+                </span>
+                <h3 class="font-display font-bold text-xl sm:text-2xl text-slate-900 dark:text-white">Vignan's Institute of Information Technology (VIIT)</h3>
+                <p class="text-sm sm:text-base font-medium text-emerald-700 dark:text-emerald-300 mt-1">B.Tech in Electronics &amp; Communication Engineering &bull; CGPA: 8.87 / 10.0</p>
+                <p class="text-sm text-slate-600 dark:text-slate-300 mt-3">
+                  <strong class="text-slate-900 dark:text-white">Treasurer, IEEE Signals and Systems Society (2024 &ndash; Present)</strong> &mdash; Financial oversight, workshop budgeting, and executive coordination.
+                </p>
+              </div>
+              <div class="flex flex-wrap lg:flex-col lg:items-end gap-2 shrink-0 font-mono text-xs">
+                <span class="px-3 py-1 rounded-lg bg-slate-100 dark:bg-obsidian-900 border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200">2023 &ndash; Present</span>
+                <span class="px-3 py-1 rounded-lg bg-slate-100 dark:bg-obsidian-900 border border-slate-200 dark:border-slate-700 text-slate-500 dark:text-slate-400">Visakhapatnam, AP</span>
+              </div>
+            </div>
+          </article>
+
+          <!-- Item 3: A.P. Model School -->
+          <article class="reveal relative glass-card tilt-card rounded-3xl p-6 sm:p-8 shadow-lg">
+            <span class="absolute -left-[27px] sm:-left-[35px] top-8 w-4 h-4 rounded-full bg-amber-400 ring-4 ring-white dark:ring-obsidian-950 shadow-[0_0_14px_#f59e0b]"></span>
+            <div class="flex flex-col lg:flex-row lg:items-start justify-between gap-4">
+              <div>
+                <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-amber-500/15 border border-amber-500/30 font-mono text-xs font-semibold text-amber-800 dark:text-amber-300 mb-2">
+                  <i data-lucide="star" class="w-3.5 h-3.5"></i> Academic Topper (1st Place)
+                </span>
+                <h3 class="font-display font-bold text-xl sm:text-2xl text-slate-900 dark:text-white">A.P. Model School and Junior College</h3>
+                <p class="text-sm sm:text-base font-medium text-amber-700 dark:text-amber-300 mt-1">Intermediate (MPC) &bull; Percentage: 92.5%</p>
+              </div>
+              <div class="flex flex-wrap lg:flex-col lg:items-end gap-2 shrink-0 font-mono text-xs">
+                <span class="px-3 py-1 rounded-lg bg-slate-100 dark:bg-obsidian-900 border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200">2021 &ndash; 2023</span>
+                <span class="px-3 py-1 rounded-lg bg-slate-100 dark:bg-obsidian-900 border border-slate-200 dark:border-slate-700 text-slate-500 dark:text-slate-400">Tamada, AP</span>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- 4. INTERACTIVE PROJECTS SHOWCASE + 4-BIT ALU LIVE SIMULATOR         -->
+    <!-- =================================================================== -->
+    <section id="projects" class="py-16 sm:py-22 border-t border-slate-200/70 dark:border-slate-800/80">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <!-- Header & Filter Tabs -->
+        <div class="reveal flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
+          <div>
+            <p class="font-mono text-xs font-semibold uppercase tracking-widest text-cyan-700 dark:text-cyan-400">02 // Hardware &amp; Software Builds</p>
+            <h2 class="font-display font-bold text-3xl sm:text-4xl text-slate-900 dark:text-white mt-2">Projects &amp; Live 4-Bit ALU Sandbox</h2>
+          </div>
+
+          <div role="tablist" aria-label="Filter projects" class="flex flex-wrap gap-2">
+            <button type="button" data-project-filter="all" class="project-filter-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-cyan-400 text-obsidian-950 shadow-[0_0_16px_rgba(0,229,255,0.3)] transition-all">All</button>
+            <button type="button" data-project-filter="vlsi" class="project-filter-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold glass-card text-slate-700 dark:text-slate-300 hover:border-cyan-400 transition-all">VLSI &amp; Hardware</button>
+            <button type="button" data-project-filter="embedded" class="project-filter-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold glass-card text-slate-700 dark:text-slate-300 hover:border-emerald-400 transition-all">Embedded &amp; IoT</button>
+            <button type="button" data-project-filter="software" class="project-filter-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold glass-card text-slate-700 dark:text-slate-300 hover:border-amber-400 transition-all">Software &amp; DSA</button>
+          </div>
+        </div>
+
+        <!-- 4 Project Cards -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-12">
+          <!-- Project 1 -->
+          <article data-project-cat="vlsi" class="project-card reveal glass-card tilt-card flex flex-col rounded-3xl p-6 sm:p-7 shadow-lg hover:border-cyan-400/60">
+            <div class="flex items-center justify-between gap-2 mb-3">
+              <span class="px-3 py-1 rounded-lg bg-cyan-500/15 text-cyan-800 dark:text-cyan-300 font-mono text-xs font-semibold">VLSI &amp; Hardware</span>
+              <span class="font-mono text-xs text-slate-500 dark:text-slate-400">2026</span>
+            </div>
+            <h3 class="font-display font-bold text-xl text-slate-900 dark:text-white">4-Bit Arithmetic Logic Unit (ALU)</h3>
+            <p class="mt-2.5 text-sm text-slate-600 dark:text-slate-300 leading-relaxed flex-1">
+              Designed and simulated a 4-bit ALU in Verilog HDL implementing core arithmetic and logical operations for microprocessor datapaths. Try the live interactive hardware sandbox below.
+            </p>
+            <div class="flex flex-wrap gap-2 mt-5 pt-4 border-t border-slate-200/70 dark:border-slate-700/70 font-mono text-[11px]">
+              <span class="px-2.5 py-1 rounded-md bg-slate-100 dark:bg-obsidian-900 border border-slate-200 dark:border-slate-700">Verilog HDL</span>
+              <span class="px-2.5 py-1 rounded-md bg-slate-100 dark:bg-obsidian-900 border border-slate-200 dark:border-slate-700">RTL Modeling</span>
+              <span class="px-2.5 py-1 rounded-md bg-slate-100 dark:bg-obsidian-900 border border-slate-200 dark:border-slate-700">Digital Circuit Design</span>
+            </div>
+          </article>
+
+          <!-- Project 2 -->
+          <article data-project-cat="vlsi" class="project-card reveal glass-card tilt-card flex flex-col rounded-3xl p-6 sm:p-7 shadow-lg hover:border-cyan-400/60">
+            <div class="flex items-center justify-between gap-2 mb-3">
+              <span class="px-3 py-1 rounded-lg bg-cyan-500/15 text-cyan-800 dark:text-cyan-300 font-mono text-xs font-semibold">VLSI &amp; Hardware</span>
+              <span class="font-mono text-xs text-slate-500 dark:text-slate-400">2026</span>
+            </div>
+            <h3 class="font-display font-bold text-xl text-slate-900 dark:text-white">180nm CMOS Standard Gate Library &amp; Transient Characterization</h3>
+            <p class="mt-2.5 text-sm text-slate-600 dark:text-slate-300 leading-relaxed flex-1">
+              IIT Bhubaneswar research project covering CMOS Inverter, NAND, NOR, XOR, and XNOR gate design, VTC symmetry tuning, and 100 MHz &ndash; 1 GHz capacitive load analysis.
+            </p>
+            <div class="flex flex-wrap items-center gap-2 mt-4">
+              <button type="button" onclick="openDocModalById('iit-report')" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold bg-cyan-500/15 text-cyan-800 dark:text-cyan-300 border border-cyan-500/30 hover:bg-cyan-500/25">
+                <i data-lucide="eye" class="w-3.5 h-3.5"></i> Report
+              </button>
+              <button type="button" onclick="openDocModalById('iit-cert')" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold bg-emerald-500/15 text-emerald-800 dark:text-emerald-300 border border-emerald-500/30 hover:bg-emerald-500/25">
+                <i data-lucide="award" class="w-3.5 h-3.5"></i> Certificate
+              </button>
+            </div>
+            <div class="flex flex-wrap gap-2 mt-4 pt-4 border-t border-slate-200/70 dark:border-slate-700/70 font-mono text-[11px]">
+              <span class="px-2.5 py-1 rounded-md bg-slate-100 dark:bg-obsidian-900 border border-slate-200 dark:border-slate-700">Cadence Virtuoso</span>
+              <span class="px-2.5 py-1 rounded-md bg-slate-100 dark:bg-obsidian-900 border border-slate-200 dark:border-slate-700">gpdk180</span>
+              <span class="px-2.5 py-1 rounded-md bg-slate-100 dark:bg-obsidian-900 border border-slate-200 dark:border-slate-700">Analog/Digital IC</span>
+            </div>
+          </article>
+
+          <!-- Project 3 -->
+          <article data-project-cat="embedded" class="project-card reveal glass-card tilt-card flex flex-col rounded-3xl p-6 sm:p-7 shadow-lg hover:border-emerald-400/60">
+            <div class="flex items-center justify-between gap-2 mb-3">
+              <span class="px-3 py-1 rounded-lg bg-emerald-500/15 text-emerald-800 dark:text-emerald-300 font-mono text-xs font-semibold">Embedded &amp; IoT</span>
+              <span class="font-mono text-xs text-slate-500 dark:text-slate-400">2024</span>
+            </div>
+            <h3 class="font-display font-bold text-xl text-slate-900 dark:text-white">Movable Smart Dustbin</h3>
+            <p class="mt-2.5 text-sm text-slate-600 dark:text-slate-300 leading-relaxed flex-1">
+              Autonomous embedded waste-management system with obstacle and human-presence detection, servo motor lid actuation, and L298N motor-driver locomotion.
+            </p>
+            <div class="flex flex-wrap gap-2 mt-5 pt-4 border-t border-slate-200/70 dark:border-slate-700/70 font-mono text-[11px]">
+              <span class="px-2.5 py-1 rounded-md bg-slate-100 dark:bg-obsidian-900 border border-slate-200 dark:border-slate-700">Arduino</span>
+              <span class="px-2.5 py-1 rounded-md bg-slate-100 dark:bg-obsidian-900 border border-slate-200 dark:border-slate-700">Ultrasonic Sensor</span>
+              <span class="px-2.5 py-1 rounded-md bg-slate-100 dark:bg-obsidian-900 border border-slate-200 dark:border-slate-700">Servo Motor</span>
+              <span class="px-2.5 py-1 rounded-md bg-slate-100 dark:bg-obsidian-900 border border-slate-200 dark:border-slate-700">L298N</span>
+            </div>
+          </article>
+
+          <!-- Project 4 -->
+          <article data-project-cat="software" class="project-card reveal glass-card tilt-card flex flex-col rounded-3xl p-6 sm:p-7 shadow-lg hover:border-amber-400/60">
+            <div class="flex items-center justify-between gap-2 mb-3">
+              <span class="px-3 py-1 rounded-lg bg-amber-500/15 text-amber-800 dark:text-amber-300 font-mono text-xs font-semibold">Software &amp; DSA</span>
+              <span class="font-mono text-xs text-slate-500 dark:text-slate-400">2023 &ndash; Present</span>
+            </div>
+            <h3 class="font-display font-bold text-xl text-slate-900 dark:text-white">Algorithmic Problem-Solving Portfolio</h3>
+            <p class="mt-2.5 text-sm text-slate-600 dark:text-slate-300 leading-relaxed flex-1">
+              500+ algorithmic problems solved across LeetCode (<span class="font-mono">amr143india</span>) and CodeChef focusing on time/space optimization and edge-case debugging.
+            </p>
+            <div class="flex flex-wrap items-center gap-2 mt-4">
+              <a href="https://leetcode.com/u/amr143india/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold bg-amber-500/15 text-amber-800 dark:text-amber-300 border border-amber-500/30 hover:bg-amber-500/25">
+                <i data-lucide="terminal" class="w-3.5 h-3.5"></i> LeetCode
+              </a>
+              <a href="https://github.com/amr-git555" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-200/80 dark:bg-obsidian-900 text-slate-800 dark:text-slate-200 border border-slate-300 dark:border-slate-700 hover:border-cyan-400">
+                <i data-lucide="github" class="w-3.5 h-3.5"></i> GitHub
+              </a>
+            </div>
+            <div class="flex flex-wrap gap-2 mt-4 pt-4 border-t border-slate-200/70 dark:border-slate-700/70 font-mono text-[11px]">
+              <span class="px-2.5 py-1 rounded-md bg-slate-100 dark:bg-obsidian-900 border border-slate-200 dark:border-slate-700">C++</span>
+              <span class="px-2.5 py-1 rounded-md bg-slate-100 dark:bg-obsidian-900 border border-slate-200 dark:border-slate-700">STL</span>
+              <span class="px-2.5 py-1 rounded-md bg-slate-100 dark:bg-obsidian-900 border border-slate-200 dark:border-slate-700">Python</span>
+              <span class="px-2.5 py-1 rounded-md bg-slate-100 dark:bg-obsidian-900 border border-slate-200 dark:border-slate-700">DSA</span>
+            </div>
+          </article>
+        </div>
+
+        <!-- =============================================================== -->
+        <!-- INTERACTIVE 4-BIT ALU HARDWARE SANDBOX                          -->
+        <!-- =============================================================== -->
+        <div class="reveal glass-card rounded-3xl p-6 sm:p-8 border-cyan-500/30 shadow-2xl">
+          <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-5 mb-6 border-b border-slate-200/80 dark:border-slate-700/70">
+            <div>
+              <span class="inline-flex items-center gap-1.5 font-mono text-xs font-semibold uppercase tracking-wider text-cyan-700 dark:text-cyan-400">
+                <i data-lucide="cpu" class="w-4 h-4"></i> Interactive Hardware Sandbox
+              </span>
+              <h3 class="font-display font-bold text-2xl text-slate-900 dark:text-white mt-1">4-Bit ALU Digital Logic Simulator</h3>
+            </div>
+            <div class="flex items-center gap-2 font-mono text-xs">
+              <button type="button" id="alu-random-btn" class="px-3 py-1.5 rounded-lg bg-slate-200/80 dark:bg-obsidian-900 border border-slate-300 dark:border-slate-700 hover:border-cyan-400 text-slate-700 dark:text-slate-200 transition-colors">Randomize Inputs</button>
+              <button type="button" id="alu-reset-btn" class="px-3 py-1.5 rounded-lg bg-slate-200/80 dark:bg-obsidian-900 border border-slate-300 dark:border-slate-700 hover:border-rose-400 text-slate-700 dark:text-slate-200 transition-colors">Reset</button>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+            <!-- Inputs & Opcode (7 cols) -->
+            <div class="lg:col-span-7 space-y-5">
+              <!-- Input A -->
+              <div class="rounded-2xl bg-slate-100/80 dark:bg-obsidian-900/90 border border-slate-200 dark:border-slate-700/70 p-4">
+                <div class="flex items-center justify-between mb-3">
+                  <span class="font-mono text-xs font-semibold text-slate-700 dark:text-cyan-300">INPUT A [3:0]</span>
+                  <span id="alu-a-readout" class="font-mono text-xs text-slate-600 dark:text-slate-300">DEC: 5 &bull; HEX: 0x5</span>
+                </div>
+                <div id="alu-switches-a" class="grid grid-cols-4 gap-2.5"></div>
+              </div>
+
+              <!-- Input B -->
+              <div class="rounded-2xl bg-slate-100/80 dark:bg-obsidian-900/90 border border-slate-200 dark:border-slate-700/70 p-4">
+                <div class="flex items-center justify-between mb-3">
+                  <span class="font-mono text-xs font-semibold text-slate-700 dark:text-emerald-300">INPUT B [3:0]</span>
+                  <span id="alu-b-readout" class="font-mono text-xs text-slate-600 dark:text-slate-300">DEC: 3 &bull; HEX: 0x3</span>
+                </div>
+                <div id="alu-switches-b" class="grid grid-cols-4 gap-2.5"></div>
+              </div>
+
+              <!-- Opcode Selector -->
+              <div class="rounded-2xl bg-slate-100/80 dark:bg-obsidian-900/90 border border-slate-200 dark:border-slate-700/70 p-4">
+                <p class="font-mono text-xs font-semibold text-slate-700 dark:text-amber-300 mb-3">OPCODE [2:0]</p>
+                <div id="alu-opcodes" class="grid grid-cols-4 gap-2">
+                  <button type="button" data-op="ADD" class="alu-op-btn px-2.5 py-2 rounded-xl font-mono text-xs font-bold bg-cyan-400 text-obsidian-950">ADD</button>
+                  <button type="button" data-op="SUB" class="alu-op-btn px-2.5 py-2 rounded-xl font-mono text-xs font-bold bg-white dark:bg-obsidian-850 border border-slate-300 dark:border-slate-700 text-slate-700 dark:text-slate-200">SUB</button>
+                  <button type="button" data-op="AND" class="alu-op-btn px-2.5 py-2 rounded-xl font-mono text-xs font-bold bg-white dark:bg-obsidian-850 border border-slate-300 dark:border-slate-700 text-slate-700 dark:text-slate-200">AND</button>
+                  <button type="button" data-op="OR" class="alu-op-btn px-2.5 py-2 rounded-xl font-mono text-xs font-bold bg-white dark:bg-obsidian-850 border border-slate-300 dark:border-slate-700 text-slate-700 dark:text-slate-200">OR</button>
+                  <button type="button" data-op="XOR" class="alu-op-btn px-2.5 py-2 rounded-xl font-mono text-xs font-bold bg-white dark:bg-obsidian-850 border border-slate-300 dark:border-slate-700 text-slate-700 dark:text-slate-200">XOR</button>
+                  <button type="button" data-op="NAND" class="alu-op-btn px-2.5 py-2 rounded-xl font-mono text-xs font-bold bg-white dark:bg-obsidian-850 border border-slate-300 dark:border-slate-700 text-slate-700 dark:text-slate-200">NAND</button>
+                  <button type="button" data-op="SHL" class="alu-op-btn px-2.5 py-2 rounded-xl font-mono text-xs font-bold bg-white dark:bg-obsidian-850 border border-slate-300 dark:border-slate-700 text-slate-700 dark:text-slate-200">SHL</button>
+                  <button type="button" data-op="SHR" class="alu-op-btn px-2.5 py-2 rounded-xl font-mono text-xs font-bold bg-white dark:bg-obsidian-850 border border-slate-300 dark:border-slate-700 text-slate-700 dark:text-slate-200">SHR</button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Live Output LEDs, Flags & Verilog RTL (5 cols) -->
+            <div class="lg:col-span-5 space-y-5">
+              <div class="rounded-2xl bg-obsidian-950 border border-slate-800 p-5 text-white">
+                <div class="flex items-center justify-between mb-4">
+                  <span class="font-mono text-xs font-semibold text-cyan-300">RESULT Y [3:0]</span>
+                  <span id="alu-y-readout" class="font-mono text-xs text-emerald-300">BIN: 1000 &bull; DEC: 8 &bull; 0x8</span>
+                </div>
+
+                <!-- 4 Output LEDs -->
+                <div id="alu-output-leds" class="grid grid-cols-4 gap-3 mb-5"></div>
+
+                <!-- Status Flag LEDs -->
+                <div class="grid grid-cols-3 gap-2.5 pt-4 border-t border-slate-800">
+                  <div class="flex flex-col items-center gap-1.5 p-2.5 rounded-xl bg-obsidian-900 border border-slate-800">
+                    <span id="flag-carry-led" class="w-3.5 h-3.5 rounded-full led-off transition-all"></span>
+                    <span class="font-mono text-[10px] text-slate-400">CARRY</span>
+                  </div>
+                  <div class="flex flex-col items-center gap-1.5 p-2.5 rounded-xl bg-obsidian-900 border border-slate-800">
+                    <span id="flag-zero-led" class="w-3.5 h-3.5 rounded-full led-off transition-all"></span>
+                    <span class="font-mono text-[10px] text-slate-400">ZERO</span>
+                  </div>
+                  <div class="flex flex-col items-center gap-1.5 p-2.5 rounded-xl bg-obsidian-900 border border-slate-800">
+                    <span id="flag-ovf-led" class="w-3.5 h-3.5 rounded-full led-off transition-all"></span>
+                    <span class="font-mono text-[10px] text-slate-400">OVERFLOW</span>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Live Verilog RTL Expression -->
+              <div class="rounded-2xl bg-obsidian-950 border border-slate-800 p-4">
+                <div class="flex items-center justify-between mb-2">
+                  <span class="font-mono text-[10px] uppercase tracking-wider text-slate-400">Live Verilog RTL</span>
+                  <span class="font-mono text-[10px] text-cyan-400">alu_4bit.v</span>
+                </div>
+                <pre id="alu-verilog-code" class="font-mono text-xs text-emerald-300 overflow-x-auto leading-relaxed">assign {carry, Y} = A + B; // 4'b0101 + 4'b0011</pre>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- 5. TECHNICAL SKILLS MATRIX                                          -->
+    <!-- =================================================================== -->
+    <section id="skills" class="py-16 sm:py-22 border-t border-slate-200/70 dark:border-slate-800/80">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="reveal mb-10">
+          <p class="font-mono text-xs font-semibold uppercase tracking-widest text-cyan-700 dark:text-cyan-400">03 // Technical Stack</p>
+          <h2 class="font-display font-bold text-3xl sm:text-4xl text-slate-900 dark:text-white mt-2">Technical Skills Matrix</h2>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+          <!-- Domain 1 -->
+          <div class="reveal glass-card tilt-card rounded-3xl p-6 sm:p-7">
+            <div class="flex items-center justify-between mb-3">
+              <div class="flex items-center gap-3">
+                <div class="w-10 h-10 rounded-xl bg-cyan-500/15 text-cyan-500 flex items-center justify-center"><i data-lucide="cpu" class="w-5 h-5"></i></div>
+                <h3 class="font-display font-bold text-lg text-slate-900 dark:text-white">VLSI &amp; Hardware Design</h3>
+              </div>
+              <span class="font-mono text-xs font-bold text-cyan-600 dark:text-cyan-400">92%</span>
+            </div>
+            <div class="w-full h-2 rounded-full bg-slate-200 dark:bg-obsidian-900 overflow-hidden mb-5">
+              <div class="skill-bar-fill h-full rounded-full bg-gradient-to-r from-cyan-400 to-sky-500" data-width="92%"></div>
+            </div>
+            <div class="flex flex-wrap gap-2 font-mono text-xs">
+              <span class="px-3 py-1.5 rounded-lg bg-slate-100 dark:bg-obsidian-900 border border-slate-200 dark:border-slate-700">VLSI Design</span>
+              <span class="px-3 py-1.5 rounded-lg bg-slate-100 dark:bg-obsidian-900 border border-slate-200 dark:border-slate-700">Verilog HDL</span>
+              <span class="px-3 py-1.5 rounded-lg bg-slate-100 dark:bg-obsidian-900 border border-slate-200 dark:border-slate-700">RTL Modeling</span>
+              <span class="px-3 py-1.5 rounded-lg bg-slate-100 dark:bg-obsidian-900 border border-slate-200 dark:border-slate-700">Integrated Circuit Design</span>
+              <span class="px-3 py-1.5 rounded-lg bg-slate-100 dark:bg-obsidian-900 border border-slate-200 dark:border-slate-700">Combinational &amp; Sequential Logic</span>
+              <span class="px-3 py-1.5 rounded-lg bg-slate-100 dark:bg-obsidian-900 border border-slate-200 dark:border-slate-700">Physical Design Fundamentals</span>
+            </div>
+          </div>
+
+          <!-- Domain 2 -->
+          <div class="reveal glass-card tilt-card rounded-3xl p-6 sm:p-7">
+            <div class="flex items-center justify-between mb-3">
+              <div class="flex items-center gap-3">
+                <div class="w-10 h-10 rounded-xl bg-emerald-500/15 text-emerald-500 flex items-center justify-center"><i data-lucide="activity" class="w-5 h-5"></i></div>
+                <h3 class="font-display font-bold text-lg text-slate-900 dark:text-white">Electronics &amp; Signals</h3>
+              </div>
+              <span class="font-mono text-xs font-bold text-emerald-600 dark:text-emerald-400">90%</span>
+            </div>
+            <div class="w-full h-2 rounded-full bg-slate-200 dark:bg-obsidian-900 overflow-hidden mb-5">
+              <div class="skill-bar-fill h-full rounded-full bg-gradient-to-r from-emerald-400 to-teal-500" data-width="90%"></div>
+            </div>
+            <div class="flex flex-wrap gap-2 font-mono text-xs">
+              <span class="px-3 py-1.5 rounded-lg bg-slate-100 dark:bg-obsidian-900 border border-slate-200 dark:border-slate-700">Analog Electronics</span>
+              <span class="px-3 py-1.5 rounded-lg bg-slate-100 dark:bg-obsidian-900 border border-slate-200 dark:border-slate-700">Digital Electronics</span>
+              <span class="px-3 py-1.5 rounded-lg bg-slate-100 dark:bg-obsidian-900 border border-slate-200 dark:border-slate-700">Network Analysis</span>
+              <span class="px-3 py-1.5 rounded-lg bg-slate-100 dark:bg-obsidian-900 border border-slate-200 dark:border-slate-700">Semiconductor Fundamentals</span>
+              <span class="px-3 py-1.5 rounded-lg bg-slate-100 dark:bg-obsidian-900 border border-slate-200 dark:border-slate-700">DSP</span>
+              <span class="px-3 py-1.5 rounded-lg bg-slate-100 dark:bg-obsidian-900 border border-slate-200 dark:border-slate-700">Signals &amp; Systems</span>
+              <span class="px-3 py-1.5 rounded-lg bg-slate-100 dark:bg-obsidian-900 border border-slate-200 dark:border-slate-700">Control Systems</span>
+            </div>
+          </div>
+
+          <!-- Domain 3 -->
+          <div class="reveal glass-card tilt-card rounded-3xl p-6 sm:p-7">
+            <div class="flex items-center justify-between mb-3">
+              <div class="flex items-center gap-3">
+                <div class="w-10 h-10 rounded-xl bg-amber-500/15 text-amber-500 flex items-center justify-center"><i data-lucide="radio" class="w-5 h-5"></i></div>
+                <h3 class="font-display font-bold text-lg text-slate-900 dark:text-white">Embedded, IoT &amp; PCB</h3>
+              </div>
+              <span class="font-mono text-xs font-bold text-amber-600 dark:text-amber-400">88%</span>
+            </div>
+            <div class="w-full h-2 rounded-full bg-slate-200 dark:bg-obsidian-900 overflow-hidden mb-5">
+              <div class="skill-bar-fill h-full rounded-full bg-gradient-to-r from-amber-400 to-orange-500" data-width="88%"></div>
+            </div>
+            <div class="flex flex-wrap gap-2 font-mono text-xs">
+              <span class="px-3 py-1.5 rounded-lg bg-slate-100 dark:bg-obsidian-900 border border-slate-200 dark:border-slate-700">Arduino</span>
+              <span class="px-3 py-1.5 rounded-lg bg-slate-100 dark:bg-obsidian-900 border border-slate-200 dark:border-slate-700">8086 Microprocessor &amp; Assembly</span>
+              <span class="px-3 py-1.5 rounded-lg bg-slate-100 dark:bg-obsidian-900 border border-slate-200 dark:border-slate-700">KiCad PCB Design</span>
+              <span class="px-3 py-1.5 rounded-lg bg-slate-100 dark:bg-obsidian-900 border border-slate-200 dark:border-slate-700">Ultrasonic Sensors</span>
+              <span class="px-3 py-1.5 rounded-lg bg-slate-100 dark:bg-obsidian-900 border border-slate-200 dark:border-slate-700">Servo Motors</span>
+              <span class="px-3 py-1.5 rounded-lg bg-slate-100 dark:bg-obsidian-900 border border-slate-200 dark:border-slate-700">L298N Motor Drivers</span>
+            </div>
+          </div>
+
+          <!-- Domain 4 -->
+          <div class="reveal glass-card tilt-card rounded-3xl p-6 sm:p-7">
+            <div class="flex items-center justify-between mb-3">
+              <div class="flex items-center gap-3">
+                <div class="w-10 h-10 rounded-xl bg-violet-500/15 text-violet-500 flex items-center justify-center"><i data-lucide="code-2" class="w-5 h-5"></i></div>
+                <h3 class="font-display font-bold text-lg text-slate-900 dark:text-white">EDA &amp; Programming</h3>
+              </div>
+              <span class="font-mono text-xs font-bold text-violet-600 dark:text-violet-400">91%</span>
+            </div>
+            <div class="w-full h-2 rounded-full bg-slate-200 dark:bg-obsidian-900 overflow-hidden mb-5">
+              <div class="skill-bar-fill h-full rounded-full bg-gradient-to-r from-violet-400 to-fuchsia-500" data-width="91%"></div>
+            </div>
+            <div class="flex flex-wrap gap-2 font-mono text-xs">
+              <span class="px-3 py-1.5 rounded-lg bg-slate-100 dark:bg-obsidian-900 border border-slate-200 dark:border-slate-700">Cadence Virtuoso</span>
+              <span class="px-3 py-1.5 rounded-lg bg-slate-100 dark:bg-obsidian-900 border border-slate-200 dark:border-slate-700">Microwind</span>
+              <span class="px-3 py-1.5 rounded-lg bg-slate-100 dark:bg-obsidian-900 border border-slate-200 dark:border-slate-700">MATLAB</span>
+              <span class="px-3 py-1.5 rounded-lg bg-slate-100 dark:bg-obsidian-900 border border-slate-200 dark:border-slate-700">C++</span>
+              <span class="px-3 py-1.5 rounded-lg bg-slate-100 dark:bg-obsidian-900 border border-slate-200 dark:border-slate-700">C</span>
+              <span class="px-3 py-1.5 rounded-lg bg-slate-100 dark:bg-obsidian-900 border border-slate-200 dark:border-slate-700">Python</span>
+              <span class="px-3 py-1.5 rounded-lg bg-slate-100 dark:bg-obsidian-900 border border-slate-200 dark:border-slate-700">DSA</span>
+              <span class="px-3 py-1.5 rounded-lg bg-slate-100 dark:bg-obsidian-900 border border-slate-200 dark:border-slate-700">VS Code</span>
+              <span class="px-3 py-1.5 rounded-lg bg-slate-100 dark:bg-obsidian-900 border border-slate-200 dark:border-slate-700">GitHub</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- 6. AWARDS & LEADERSHIP HIGHLIGHTS                                   -->
+    <!-- =================================================================== -->
+    <section id="awards" class="py-16 sm:py-22 border-t border-slate-200/70 dark:border-slate-800/80">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="reveal mb-10">
+          <p class="font-mono text-xs font-semibold uppercase tracking-widest text-cyan-700 dark:text-cyan-400">04 // Honors &amp; Leadership</p>
+          <h2 class="font-display font-bold text-3xl sm:text-4xl text-slate-900 dark:text-white mt-2">Awards &amp; Affiliations</h2>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+          <!-- GATE 2026 -->
+          <div class="reveal glass-card tilt-card rounded-3xl p-6 flex flex-col justify-between">
+            <div>
+              <div class="w-10 h-10 rounded-xl bg-cyan-500/15 text-cyan-500 flex items-center justify-center mb-4"><i data-lucide="award" class="w-5 h-5"></i></div>
+              <h3 class="font-display font-bold text-lg text-slate-900 dark:text-white">GATE 2026 Qualified (ECE)</h3>
+              <p class="text-sm text-slate-600 dark:text-slate-300 mt-1.5">Qualified the national Graduate Aptitude Test in Engineering in Electronics &amp; Communication Engineering.</p>
+            </div>
+            <button type="button" onclick="openDocModalById('gate-2026')" class="mt-4 inline-flex items-center gap-1.5 text-xs font-mono font-semibold text-cyan-700 dark:text-cyan-300 hover:underline">
+              <i data-lucide="eye" class="w-3.5 h-3.5"></i> Preview Scorecard
+            </button>
+          </div>
+
+          <!-- MBA Ignite Ideathon -->
+          <div class="reveal glass-card tilt-card rounded-3xl p-6">
+            <div class="w-10 h-10 rounded-xl bg-amber-500/15 text-amber-500 flex items-center justify-center mb-4"><i data-lucide="trophy" class="w-5 h-5"></i></div>
+            <h3 class="font-display font-bold text-lg text-slate-900 dark:text-white">First Place &mdash; MBA Ignite Ideathon</h3>
+            <p class="text-sm text-slate-600 dark:text-slate-300 mt-1.5">First Place Team Winner competing against 40+ teams with an innovative engineering pitch.</p>
+          </div>
+
+          <!-- IOM Silver Medalist -->
+          <div class="reveal glass-card tilt-card rounded-3xl p-6 flex flex-col justify-between">
+            <div>
+              <div class="w-10 h-10 rounded-xl bg-amber-500/15 text-amber-500 flex items-center justify-center mb-4"><i data-lucide="medal" class="w-5 h-5"></i></div>
+              <h3 class="font-display font-bold text-lg text-slate-900 dark:text-white">State-Level Silver Medalist (IOM)</h3>
+              <p class="text-sm text-slate-600 dark:text-slate-300 mt-1.5">International Olympiad of Mathematics state-level silver medalist.</p>
+            </div>
+            <button type="button" onclick="openDocModalById('iom-silver')" class="mt-4 inline-flex items-center gap-1.5 text-xs font-mono font-semibold text-amber-700 dark:text-amber-300 hover:underline">
+              <i data-lucide="eye" class="w-3.5 h-3.5"></i> Preview Medal Certificate
+            </button>
+          </div>
+
+          <!-- Academic Topper -->
+          <div class="reveal glass-card tilt-card rounded-3xl p-6">
+            <div class="w-10 h-10 rounded-xl bg-emerald-500/15 text-emerald-500 flex items-center justify-center mb-4"><i data-lucide="star" class="w-5 h-5"></i></div>
+            <h3 class="font-display font-bold text-lg text-slate-900 dark:text-white">Academic Topper &mdash; Intermediate (MPC)</h3>
+            <p class="text-sm text-slate-600 dark:text-slate-300 mt-1.5">Secured highest marks (92.5%) at A.P. Model School and Junior College.</p>
+          </div>
+
+          <!-- IEEE Treasurer -->
+          <div class="reveal glass-card tilt-card rounded-3xl p-6 md:col-span-2">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-3">
+              <div class="flex items-center gap-3">
+                <div class="w-10 h-10 rounded-xl bg-violet-500/15 text-violet-500 flex items-center justify-center"><i data-lucide="users" class="w-5 h-5"></i></div>
+                <h3 class="font-display font-bold text-lg text-slate-900 dark:text-white">Treasurer &mdash; IEEE Signals and Systems Society, VIIT</h3>
+              </div>
+              <span class="font-mono text-xs px-2.5 py-1 rounded-lg bg-violet-500/15 text-violet-700 dark:text-violet-300 w-fit">2024 &ndash; Present</span>
+            </div>
+            <p class="text-sm text-slate-600 dark:text-slate-300">Managing financial oversight, event budgeting, and executive coordination for technical workshops and student chapter initiatives.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- 7. VERIFIED DOCUMENT & CERTIFICATE VAULT (ALL 14 CREDENTIALS)       -->
+    <!-- =================================================================== -->
+    <section id="vault" class="py-16 sm:py-24 border-t border-slate-200/70 dark:border-slate-800/80 bg-slate-100/60 dark:bg-obsidian-900/50">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="reveal flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-8">
+          <div class="space-y-2 max-w-2xl">
+            <div class="inline-flex items-center gap-2 font-mono text-xs font-semibold uppercase tracking-widest text-cyan-700 dark:text-cyan-400">
+              <span>05 // Verified Document Vault</span>
+              <span id="doc-count-badge" class="px-2.5 py-0.5 rounded-md bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 border border-emerald-500/30">14 Documents</span>
+            </div>
+            <h2 class="font-display font-bold text-3xl sm:text-4xl text-slate-900 dark:text-white">Resumes, Scorecards &amp; Certificates</h2>
+            <p class="text-sm sm:text-base text-slate-600 dark:text-slate-300">Search, filter, and preview every official resume, research report, exam scorecard, and certification directly in-page or open externally.</p>
+          </div>
+
+          <!-- Live Search Input -->
+          <div class="relative w-full lg:w-80">
+            <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none"></i>
+            <input
+              id="doc-search-input"
+              type="search"
+              placeholder="Search certificates, issuers..."
+              aria-label="Search documents"
+              class="w-full pl-10 pr-4 py-2.5 rounded-xl glass-card text-sm text-slate-900 dark:text-white placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-cyan-400"
+            />
+          </div>
+        </div>
+
+        <!-- Category Filter Pills -->
+        <div role="tablist" aria-label="Filter documents" class="reveal flex flex-wrap gap-2 mb-8">
+          <button type="button" data-doc-filter="all" class="doc-filter-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-cyan-400 text-obsidian-950 shadow-[0_0_16px_rgba(0,229,255,0.3)] transition-all">All</button>
+          <button type="button" data-doc-filter="Resumes" class="doc-filter-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold glass-card text-slate-700 dark:text-slate-300 hover:border-cyan-400 transition-all">Resumes</button>
+          <button type="button" data-doc-filter="VLSI & Research" class="doc-filter-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold glass-card text-slate-700 dark:text-slate-300 hover:border-cyan-400 transition-all">VLSI &amp; Research</button>
+          <button type="button" data-doc-filter="IoT & Awards" class="doc-filter-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold glass-card text-slate-700 dark:text-slate-300 hover:border-amber-400 transition-all">IoT &amp; Awards</button>
+          <button type="button" data-doc-filter="Programming" class="doc-filter-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold glass-card text-slate-700 dark:text-slate-300 hover:border-violet-400 transition-all">Programming</button>
+        </div>
+
+        <!-- Dynamic Document Cards Grid -->
+        <div id="documents-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5"></div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- 8. CONTACT & RECRUITER QUICK-CONNECT                                -->
+    <!-- =================================================================== -->
+    <section id="contact" class="py-16 sm:py-24 border-t border-slate-200/70 dark:border-slate-800/80">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="reveal mb-10">
+          <p class="font-mono text-xs font-semibold uppercase tracking-widest text-cyan-700 dark:text-cyan-400">06 // Recruiter Quick-Connect</p>
+          <h2 class="font-display font-bold text-3xl sm:text-4xl text-slate-900 dark:text-white mt-2">Let's Connect</h2>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+          <!-- Direct Contact Cards -->
+          <div class="lg:col-span-5 space-y-4">
+            <div class="reveal glass-card rounded-2xl p-5">
+              <p class="font-mono text-[11px] uppercase tracking-wider text-slate-500 dark:text-slate-400">Email</p>
+              <p class="text-sm sm:text-base font-semibold text-slate-900 dark:text-white mt-0.5 break-all">alupanamuralireddy@gmail.com</p>
+              <div class="flex gap-2 mt-3">
+                <button type="button" onclick="copyText('alupanamuralireddy@gmail.com', 'Email copied!')" class="flex-1 inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-xl text-xs font-semibold bg-slate-200/70 dark:bg-obsidian-900 hover:border-cyan-400 border border-slate-300 dark:border-slate-700">
+                  <i data-lucide="copy" class="w-3.5 h-3.5"></i> Copy
+                </button>
+                <a href="mailto:alupanamuralireddy@gmail.com" class="flex-1 inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-xl text-xs font-semibold bg-cyan-400 hover:bg-cyan-300 text-obsidian-950">
+                  <i data-lucide="send" class="w-3.5 h-3.5"></i> Email
+                </a>
+              </div>
+            </div>
+
+            <div class="reveal glass-card rounded-2xl p-5">
+              <p class="font-mono text-[11px] uppercase tracking-wider text-slate-500 dark:text-slate-400">Phone</p>
+              <p class="text-sm sm:text-base font-mono font-semibold text-slate-900 dark:text-white mt-0.5">+91 6301170237</p>
+              <div class="flex gap-2 mt-3">
+                <button type="button" onclick="copyText('+91 6301170237', 'Phone copied!')" class="flex-1 inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-xl text-xs font-semibold bg-slate-200/70 dark:bg-obsidian-900 hover:border-emerald-400 border border-slate-300 dark:border-slate-700">
+                  <i data-lucide="copy" class="w-3.5 h-3.5"></i> Copy
+                </button>
+                <a href="tel:+916301170237" class="flex-1 inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-xl text-xs font-semibold bg-emerald-400 hover:bg-emerald-300 text-obsidian-950">
+                  <i data-lucide="phone-call" class="w-3.5 h-3.5"></i> Call
+                </a>
+              </div>
+            </div>
+
+            <div class="reveal glass-card rounded-2xl p-5">
+              <p class="font-mono text-[11px] uppercase tracking-wider text-slate-500 dark:text-slate-400">Location</p>
+              <p class="text-sm sm:text-base font-semibold text-slate-900 dark:text-white mt-0.5">Srikakulam / Visakhapatnam, India</p>
+            </div>
+
+            <div class="reveal grid grid-cols-3 gap-3">
+              <a href="https://www.linkedin.com/in/alupana-murali-reddy-137ba3298" target="_blank" rel="noopener noreferrer" class="glass-card rounded-2xl p-4 flex flex-col items-center gap-1.5 hover:border-cyan-400 transition-all">
+                <i data-lucide="linkedin" class="w-5 h-5 text-cyan-500"></i>
+                <span class="text-xs font-semibold">LinkedIn</span>
+              </a>
+              <a href="https://github.com/amr-git555" target="_blank" rel="noopener noreferrer" class="glass-card rounded-2xl p-4 flex flex-col items-center gap-1.5 hover:border-cyan-400 transition-all">
+                <i data-lucide="github" class="w-5 h-5 text-slate-700 dark:text-white"></i>
+                <span class="text-xs font-semibold">GitHub</span>
+              </a>
+              <a href="https://leetcode.com/u/amr143india/" target="_blank" rel="noopener noreferrer" class="glass-card rounded-2xl p-4 flex flex-col items-center gap-1.5 hover:border-amber-400 transition-all">
+                <i data-lucide="terminal" class="w-5 h-5 text-amber-500"></i>
+                <span class="text-xs font-semibold">LeetCode</span>
+              </a>
+            </div>
+          </div>
+
+          <!-- Interactive Message Composer -->
+          <div class="lg:col-span-7">
+            <form id="contact-form" class="reveal glass-card rounded-3xl p-6 sm:p-8 space-y-4">
+              <h3 class="font-display font-bold text-xl text-slate-900 dark:text-white">Quick Message Composer</h3>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div>
+                  <label for="contact-name" class="block font-mono text-[11px] uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-1.5">Your Name</label>
+                  <input id="contact-name" type="text" required placeholder="Hiring Manager / Recruiter" class="w-full px-4 py-3 rounded-xl bg-slate-100/80 dark:bg-obsidian-900 border border-slate-300 dark:border-slate-700 text-sm focus:outline-none focus:ring-2 focus:ring-cyan-400" />
+                </div>
+                <div>
+                  <label for="contact-email" class="block font-mono text-[11px] uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-1.5">Your Email</label>
+                  <input id="contact-email" type="email" required placeholder="name@company.com" class="w-full px-4 py-3 rounded-xl bg-slate-100/80 dark:bg-obsidian-900 border border-slate-300 dark:border-slate-700 text-sm focus:outline-none focus:ring-2 focus:ring-cyan-400" />
+                </div>
+              </div>
+              <div>
+                <label for="contact-subject" class="block font-mono text-[11px] uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-1.5">Subject</label>
+                <input id="contact-subject" type="text" required placeholder="VLSI / Embedded Engineer Opportunity" class="w-full px-4 py-3 rounded-xl bg-slate-100/80 dark:bg-obsidian-900 border border-slate-300 dark:border-slate-700 text-sm focus:outline-none focus:ring-2 focus:ring-cyan-400" />
+              </div>
+              <div>
+                <label for="contact-message" class="block font-mono text-[11px] uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-1.5">Message</label>
+                <textarea id="contact-message" rows="4" required placeholder="Hi Murali, I reviewed your portfolio and would like to connect..." class="w-full px-4 py-3 rounded-xl bg-slate-100/80 dark:bg-obsidian-900 border border-slate-300 dark:border-slate-700 text-sm focus:outline-none focus:ring-2 focus:ring-cyan-400 resize-y"></textarea>
+              </div>
+              <div class="flex flex-col sm:flex-row gap-3 pt-1">
+                <button type="submit" class="flex-1 inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl text-sm font-semibold bg-gradient-to-r from-cyan-400 to-emerald-400 hover:from-cyan-300 hover:to-emerald-300 text-obsidian-950 transition-all">
+                  <i data-lucide="mail-plus" class="w-4 h-4"></i> Open in Email Client
+                </button>
+                <button type="button" id="copy-message-btn" class="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl text-sm font-semibold glass-card hover:border-cyan-400 transition-all">
+                  <i data-lucide="clipboard-copy" class="w-4 h-4"></i> Copy Message
+                </button>
+              </div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="border-t border-slate-200 dark:border-slate-800 bg-white/70 dark:bg-obsidian-950/90 py-8">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4">
+      <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-400">
+        &copy; <span id="footer-year">2026</span> Alupana Murali Reddy. Engineered with precision.
+      </p>
+      <p class="font-mono text-xs text-slate-500 dark:text-slate-400">ECE &bull; VLSI &bull; 180nm CMOS &bull; Embedded IoT</p>
+    </div>
+  </footer>
+
+  <!-- =================================================================== -->
+  <!-- FLOATING BACK-TO-TOP BUTTON WITH SVG SCROLL PROGRESS RING           -->
+  <!-- =================================================================== -->
+  <button
+    id="back-to-top"
+    type="button"
+    aria-label="Back to Top"
+    class="fixed bottom-6 right-6 z-40 w-12 h-12 rounded-full glass-card shadow-xl flex items-center justify-center opacity-0 pointer-events-none translate-y-3 transition-all duration-300 hover:scale-110"
+  >
+    <svg class="w-12 h-12 -rotate-90 absolute inset-0" viewBox="0 0 48 48" aria-hidden="true">
+      <circle cx="24" cy="24" r="20" fill="none" stroke="currentColor" stroke-width="2.5" class="text-slate-300/40 dark:text-slate-700/60" />
+      <circle id="btt-ring" cx="24" cy="24" r="20" fill="none" stroke="#00e5ff" stroke-width="2.5" stroke-linecap="round" stroke-dasharray="125.66" stroke-dashoffset="125.66" />
+    </svg>
+    <i data-lucide="arrow-up" class="w-4 h-4 text-cyan-600 dark:text-cyan-400 relative z-10"></i>
+  </button>
+
+  <!-- =================================================================== -->
+  <!-- IN-PAGE DOCUMENT PREVIEW MODAL (Prev/Next + Keyboard Nav)           -->
+  <!-- =================================================================== -->
+  <div id="doc-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title" class="hidden fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-6 bg-obsidian-950/85 backdrop-blur-md">
+    <div class="relative w-full max-w-5xl h-[88vh] flex flex-col rounded-3xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-obsidian-900 shadow-2xl overflow-hidden">
+      <!-- Modal Header -->
+      <div class="flex flex-wrap items-center justify-between gap-3 px-5 py-4 border-b border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-obsidian-850">
+        <div class="min-w-0 flex-1">
+          <h3 id="modal-title" class="font-display font-bold text-base sm:text-lg text-slate-900 dark:text-white truncate">Document Preview</h3>
+          <p id="modal-subtitle" class="font-mono text-xs text-slate-500 dark:text-slate-400 truncate mt-0.5"></p>
+        </div>
+        <div class="flex items-center gap-2 shrink-0">
+          <button id="modal-prev-btn" type="button" aria-label="Previous Document" class="inline-flex items-center justify-center w-9 h-9 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-obsidian-900 hover:border-cyan-400 transition-colors">
+            <i data-lucide="chevron-left" class="w-4 h-4"></i>
+          </button>
+          <button id="modal-next-btn" type="button" aria-label="Next Document" class="inline-flex items-center justify-center w-9 h-9 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-obsidian-900 hover:border-cyan-400 transition-colors">
+            <i data-lucide="chevron-right" class="w-4 h-4"></i>
+          </button>
+          <a id="modal-drive-link" href="#" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-semibold bg-cyan-400 hover:bg-cyan-300 text-obsidian-950 transition-colors">
+            <i data-lucide="external-link" class="w-3.5 h-3.5"></i> Open External
+          </a>
+          <button id="modal-close-btn" type="button" aria-label="Close Modal" class="inline-flex items-center justify-center w-9 h-9 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-obsidian-900 hover:border-rose-400 hover:text-rose-500 transition-colors">
+            <i data-lucide="x" class="w-4 h-4"></i>
+          </button>
+        </div>
+      </div>
+
+      <!-- Iframe + Shimmer Loader -->
+      <div class="relative flex-1 bg-slate-200 dark:bg-obsidian-950">
+        <div id="modal-loader" class="absolute inset-0 z-10 flex flex-col items-center justify-center gap-4 p-8 bg-slate-100 dark:bg-obsidian-950">
+          <div class="w-full max-w-md h-48 rounded-2xl shimmer-box border border-slate-300/40 dark:border-slate-800"></div>
+          <p class="font-mono text-xs text-slate-600 dark:text-cyan-300">Loading verified Google Drive preview...</p>
+        </div>
+        <iframe id="modal-iframe" src="" title="Document Preview" allow="autoplay" class="w-full h-full border-0"></iframe>
+      </div>
+
+      <div class="px-5 py-2.5 border-t border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-obsidian-850 flex flex-wrap items-center justify-between gap-2 text-[11px] font-mono text-slate-500 dark:text-slate-400">
+        <span>Use ← / → Arrow keys to browse &bull; ESC to close</span>
+        <span id="modal-counter">1 / 13</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast" role="status" aria-live="polite" class="pointer-events-none fixed bottom-6 left-1/2 -translate-x-1/2 z-50 translate-y-4 opacity-0 transition-all duration-300">
+    <div class="flex items-center gap-2.5 px-4 py-2.5 rounded-2xl border border-cyan-400/40 bg-obsidian-950/95 text-white shadow-2xl backdrop-blur-md">
+      <i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-400 shrink-0"></i>
+      <span id="toast-message" class="text-xs sm:text-sm font-medium whitespace-nowrap">Copied</span>
+    </div>
+  </div>
+
+  <!-- =================================================================== -->
+  <!-- APPLICATION JAVASCRIPT                                              -->
+  <!-- =================================================================== -->
+  <script>
+    /* -------------------------------------------------------------------
+     * 1. VERIFIED DOCUMENT VAULT DATASET (ALL 14 CREDENTIALS)
+     * ------------------------------------------------------------------- */
+    const DOCUMENTS = [
+      {
+        id: 'resume-core',
+        title: 'Core Electronics & VLSI Resume (ATS_Resume_core.pdf)',
+        issuer: 'Tailored Resume — Analog, Digital & VLSI Hardware',
+        category: 'Resumes',
+        accent: 'cyan',
+        icon: 'file-text',
+        view: 'https://drive.google.com/file/d/1SndPnURhutEOOykM9RKx5fShqyktd7oO/view?usp=sharing',
+        embed: 'https://drive.google.com/file/d/1SndPnURhutEOOykM9RKx5fShqyktd7oO/preview',
+      },
+      {
+        id: 'resume-iot',
+        title: 'Embedded Systems & IoT Resume (Resume_Core_iot.pdf)',
+        issuer: 'Tailored Resume — Embedded Systems, PCB & IoT',
+        category: 'Resumes',
+        accent: 'emerald',
+        icon: 'cpu',
+        view: 'https://drive.google.com/file/d/1hwC1o-btZaLkUa9csabqjblWhtZkC8th/view?usp=sharing',
+        embed: 'https://drive.google.com/file/d/1hwC1o-btZaLkUa9csabqjblWhtZkC8th/preview',
+      },
+      {
+        id: 'iit-cert',
+        title: 'IIT Bhubaneswar Research Internship Certificate',
+        issuer: 'IIT Bhubaneswar (May–Jul 2026)',
+        category: 'VLSI & Research',
+        accent: 'cyan',
+        icon: 'flask-conical',
+        view: 'https://drive.google.com/file/d/1O-_lmenydWglBXQQK1pQINNJFp4FDrvl/view?usp=sharing',
+        embed: 'https://drive.google.com/file/d/1O-_lmenydWglBXQQK1pQINNJFp4FDrvl/preview',
+      },
+      {
+        id: 'iit-report',
+        title: 'Analog CMOS Design Internship Report (180nm GPDK)',
+        issuer: 'IIT Bhubaneswar & VIIT',
+        category: 'VLSI & Research',
+        accent: 'emerald',
+        icon: 'file-spreadsheet',
+        view: 'https://drive.google.com/file/d/1RVrfAzjPx8_7L9dM0mwysGRaGTcH4yHh/view?usp=sharing',
+        embed: 'https://drive.google.com/file/d/1RVrfAzjPx8_7L9dM0mwysGRaGTcH4yHh/preview',
+      },
+      {
+        id: 'gate-2026',
+        title: 'GATE 2026 Qualified Scorecard (ECE)',
+        issuer: 'GATE 2026',
+        category: 'IoT & Awards',
+        accent: 'amber',
+        icon: 'award',
+        view: 'https://drive.google.com/file/d/12SPd1denk1hoN9VxsfqfWhXPjFw3MaW7/view?usp=sharing',
+        embed: 'https://drive.google.com/file/d/12SPd1denk1hoN9VxsfqfWhXPjFw3MaW7/preview',
+      },
+      {
+        id: 'nptel-iot',
+        title: 'Introduction to Internet of Things (IoT) — Gold Medal (Top 5%, 93%)',
+        issuer: 'NPTEL, IIT Kharagpur',
+        category: 'IoT & Awards',
+        accent: 'amber',
+        icon: 'medal',
+        view: 'https://drive.google.com/file/d/1ivhGJcXJXav3_vrUGqHArKLV0nLUcbQd/view?usp=sharing',
+        embed: 'https://drive.google.com/file/d/1ivhGJcXJXav3_vrUGqHArKLV0nLUcbQd/preview',
+      },
+      {
+        id: 'nptel-dec',
+        title: 'Digital Electronic Circuits — Elite (63%)',
+        issuer: 'NPTEL, IIT Kharagpur',
+        category: 'VLSI & Research',
+        accent: 'cyan',
+        icon: 'circuit-board',
+        view: 'https://drive.google.com/file/d/1fq3b0ZfJlcJXbu7iQ_LM9mpIYyFvLbw1/view?usp=sharing',
+        embed: 'https://drive.google.com/file/d/1fq3b0ZfJlcJXbu7iQ_LM9mpIYyFvLbw1/preview',
+      },
+      {
+        id: 'maven-pd',
+        title: 'Foundation – Physical Design',
+        issuer: 'Maven Silicon (Oct 2026)',
+        category: 'VLSI & Research',
+        accent: 'cyan',
+        icon: 'layers',
+        view: 'https://drive.google.com/file/d/1BoJjCPEqCjD4fMe0mJscw58U3Z-l8LyJ/view?usp=drivesdk',
+        embed: 'https://drive.google.com/file/d/1BoJjCPEqCjD4fMe0mJscw58U3Z-l8LyJ/preview',
+      },
+      {
+        id: 'nielit-vlsi',
+        title: 'VLSI for Beginners',
+        issuer: 'NIELIT, Calicut',
+        category: 'VLSI & Research',
+        accent: 'cyan',
+        icon: 'microchip',
+        view: 'https://drive.google.com/file/d/1_tLbt8NJVhxqnHBHPZfww8T_VQFUhP1e/view?usp=sharing',
+        embed: 'https://drive.google.com/file/d/1_tLbt8NJVhxqnHBHPZfww8T_VQFUhP1e/preview',
+      },
+      {
+        id: 'iom-silver',
+        title: 'International Olympiad of Mathematics (IOM) — State Silver Medal',
+        issuer: 'IOM',
+        category: 'IoT & Awards',
+        accent: 'amber',
+        icon: 'trophy',
+        view: 'https://drive.google.com/file/d/1WHXs3RJyddBs_wyxFMLfNBb8A38ZJyTg/view?usp=sharing',
+        embed: 'https://drive.google.com/file/d/1WHXs3RJyddBs_wyxFMLfNBb8A38ZJyTg/preview',
+      },
+      {
+        id: 'scaler-dsa',
+        title: 'Data Structures in C++',
+        issuer: 'Scaler Topics',
+        category: 'Programming',
+        accent: 'violet',
+        icon: 'code-2',
+        view: 'https://drive.google.com/file/d/1T8cogSXRaGiDXfcj2Fjc9tx_p5ZcW9vm/view?usp=sharing',
+        embed: 'https://drive.google.com/file/d/1T8cogSXRaGiDXfcj2Fjc9tx_p5ZcW9vm/preview',
+      },
+      {
+        id: 'cisco-python',
+        title: 'Python Essentials 1 & 2',
+        issuer: 'Cisco Networking Academy',
+        category: 'Programming',
+        accent: 'violet',
+        icon: 'terminal',
+        view: 'https://drive.google.com/file/d/1EvqifPPqhsc_S85pqVyFofEF6EVXGakn/view?usp=sharing',
+        embed: 'https://drive.google.com/file/d/1EvqifPPqhsc_S85pqVyFofEF6EVXGakn/preview',
+      },
+      {
+        id: 'matlab-onramp',
+        title: 'MATLAB Onramp',
+        issuer: 'MathWorks',
+        category: 'Programming',
+        accent: 'violet',
+        icon: 'activity',
+        view: 'https://drive.google.com/file/d/17__6znD9qMABWRJB2LHzi0mkhFEqjoAn/view?usp=sharing',
+        embed: 'https://drive.google.com/file/d/17__6znD9qMABWRJB2LHzi0mkhFEqjoAn/preview',
+      },
+      {
+        id: 'msme-vlsi',
+        title: 'MSME Skill Development Program (VLSI Design)',
+        issuer: 'MSME (1-Month Intensive Workshop)',
+        category: 'VLSI & Research',
+        accent: 'slate',
+        icon: 'shield-check',
+        offline: true,
+      },
+    ];
+
+    const PREVIEWABLE_DOCS = DOCUMENTS.filter((d) => !d.offline);
+    let currentModalIdx = 0;
+
+    /* -------------------------------------------------------------------
+     * 2. TOAST & CLIPBOARD UTILITIES (iframe-safe execCommand)
+     * ------------------------------------------------------------------- */
+    let toastTimer = null;
+    function showToast(msg) {
+      const toast = document.getElementById('toast');
+      const text = document.getElementById('toast-message');
+      if (!toast || !text) return;
+      text.textContent = msg;
+      toast.classList.remove('opacity-0', 'translate-y-4');
+      toast.classList.add('opacity-100', 'translate-y-0');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        toast.classList.add('opacity-0', 'translate-y-4');
+        toast.classList.remove('opacity-100', 'translate-y-0');
+      }, 2800);
+    }
+
+    function copyText(text, successMsg) {
+      try {
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        ta.setAttribute('readonly', '');
+        ta.style.position = 'fixed';
+        ta.style.top = '-9999px';
+        document.body.appendChild(ta);
+        ta.select();
+        ta.setSelectionRange(0, ta.value.length);
+        const ok = document.execCommand('copy');
+        document.body.removeChild(ta);
+        showToast(ok ? (successMsg || 'Copied to clipboard!') : 'Please copy manually.');
+      } catch (err) {
+        showToast('Please copy manually.');
+      }
+    }
+
+    /* -------------------------------------------------------------------
+     * 3. DOCUMENT VAULT RENDERING & MODAL NAVIGATION
+     * ------------------------------------------------------------------- */
+    let activeDocFilter = 'all';
+    let docSearchQuery = '';
+
+    function escapeHtml(s) {
+      return String(s).replace(/[&<>"']/g, (m) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m]));
+    }
+
+    function renderDocuments() {
+      const grid = document.getElementById('documents-grid');
+      const badge = document.getElementById('doc-count-badge');
+      if (!grid) return;
+
+      const q = docSearchQuery.trim().toLowerCase();
+      const list = DOCUMENTS.filter((d) => {
+        const matchCat = activeDocFilter === 'all' || d.category === activeDocFilter;
+        const matchQ = !q || d.title.toLowerCase().includes(q) || d.issuer.toLowerCase().includes(q) || d.category.toLowerCase().includes(q);
+        return matchCat && matchQ;
+      });
+
+      if (badge) badge.textContent = `${list.length} ${list.length === 1 ? 'Document' : 'Documents'}`;
+
+      if (!list.length) {
+        grid.innerHTML = `<div class="col-span-full glass-card rounded-3xl p-10 text-center font-mono text-sm text-slate-500 dark:text-slate-400">No matching documents found for "${escapeHtml(docSearchQuery)}".</div>`;
+        return;
+      }
+
+      const accentMap = {
+        cyan: 'bg-cyan-500/15 text-cyan-500',
+        emerald: 'bg-emerald-500/15 text-emerald-500',
+        amber: 'bg-amber-500/15 text-amber-500',
+        violet: 'bg-violet-500/15 text-violet-500',
+        slate: 'bg-slate-500/15 text-slate-500 dark:text-slate-300',
+      };
+
+      grid.innerHTML = list.map((d) => {
+        const iconCls = accentMap[d.accent] || accentMap.cyan;
+        const actions = d.offline
+          ? `<div class="mt-5 pt-4 border-t border-slate-200/70 dark:border-slate-700/70">
+               <span class="w-full inline-flex items-center justify-center gap-2 px-3.5 py-2.5 rounded-xl font-mono text-xs font-semibold bg-slate-200/60 dark:bg-obsidian-900 text-slate-600 dark:text-slate-300 border border-dashed border-slate-400/60">
+                 <i data-lucide="shield-check" class="w-4 h-4 text-emerald-500"></i> Offline Workshop Credential
+               </span>
+             </div>`
+          : `<div class="mt-5 pt-4 border-t border-slate-200/70 dark:border-slate-700/70 flex items-center gap-2.5">
+               <button type="button" onclick="openDocModalById('${d.id}')" class="flex-1 inline-flex items-center justify-center gap-1.5 px-3 py-2.5 rounded-xl text-xs font-semibold bg-cyan-400 hover:bg-cyan-300 text-obsidian-950 transition-colors">
+                 <i data-lucide="eye" class="w-3.5 h-3.5"></i> Preview Here
+               </button>
+               <a href="${escapeHtml(d.view)}" target="_blank" rel="noopener noreferrer" class="flex-1 inline-flex items-center justify-center gap-1.5 px-3 py-2.5 rounded-xl text-xs font-semibold border border-slate-300 dark:border-slate-700 bg-slate-100/70 dark:bg-obsidian-900 hover:border-cyan-400 text-slate-800 dark:text-slate-200 transition-colors">
+                 <i data-lucide="external-link" class="w-3.5 h-3.5"></i> Open External
+               </a>
+             </div>`;
+
+        return `
+          <article class="glass-card tilt-card flex flex-col rounded-3xl p-5 sm:p-6 shadow-md">
+            <div class="flex items-start justify-between gap-3 mb-4">
+              <div class="w-11 h-11 rounded-2xl ${iconCls} flex items-center justify-center shrink-0">
+                <i data-lucide="${d.icon}" class="w-5 h-5"></i>
+              </div>
+              <span class="font-mono text-[11px] px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-obsidian-900 border border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300">${escapeHtml(d.category)}</span>
+            </div>
+            <div class="flex-1">
+              <h3 class="font-display font-bold text-base text-slate-900 dark:text-white leading-snug">${escapeHtml(d.title)}</h3>
+              <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-400 mt-1.5">${escapeHtml(d.issuer)}</p>
+            </div>
+            ${actions}
+          </article>
+        `;
+      }).join('');
+
+      if (window.lucide) window.lucide.createIcons();
+      bindTiltCards();
+    }
+
+    function openDocModalByIndex(idx) {
+      const doc = PREVIEWABLE_DOCS[idx];
+      if (!doc) return;
+      currentModalIdx = idx;
+
+      const modal = document.getElementById('doc-modal');
+      const title = document.getElementById('modal-title');
+      const subtitle = document.getElementById('modal-subtitle');
+      const link = document.getElementById('modal-drive-link');
+      const iframe = document.getElementById('modal-iframe');
+      const loader = document.getElementById('modal-loader');
+      const counter = document.getElementById('modal-counter');
+
+      title.textContent = doc.title;
+      subtitle.textContent = `${doc.issuer} • ${doc.category}`;
+      link.href = doc.view;
+      counter.textContent = `${idx + 1} / ${PREVIEWABLE_DOCS.length}`;
+
+      loader.classList.remove('hidden');
+      iframe.onload = () => loader.classList.add('hidden');
+      iframe.src = doc.embed;
+
+      modal.classList.remove('hidden');
+      document.body.classList.add('overflow-hidden');
+    }
+
+    function openDocModalById(id) {
+      const idx = PREVIEWABLE_DOCS.findIndex((d) => d.id === id);
+      if (idx !== -1) openDocModalByIndex(idx);
+    }
+
+    function closeDocModal() {
+      const modal = document.getElementById('doc-modal');
+      const iframe = document.getElementById('modal-iframe');
+      if (!modal) return;
+      modal.classList.add('hidden');
+      document.body.classList.remove('overflow-hidden');
+      if (iframe) iframe.src = '';
+    }
+
+    /* -------------------------------------------------------------------
+     * 4. INTERACTIVE 4-BIT ALU HARDWARE SANDBOX
+     * ------------------------------------------------------------------- */
+    const aluState = { a: 5, b: 3, op: 'ADD' };
+
+    function renderAluSwitches(containerId, value, colorClass, onToggle) {
+      const el = document.getElementById(containerId);
+      if (!el) return;
+      el.innerHTML = [3, 2, 1, 0].map((bit) => {
+        const isOn = (value >> bit) & 1;
+        return `
+          <button type="button" data-bit="${bit}" class="flex flex-col items-center gap-1.5 p-2.5 rounded-xl border ${isOn ? 'border-cyan-400/70 bg-cyan-500/10' : 'border-slate-300 dark:border-slate-700 bg-white dark:bg-obsidian-850'} transition-all hover:scale-[1.03]">
+            <span class="w-3.5 h-3.5 rounded-full ${isOn ? colorClass : 'led-off'} transition-all"></span>
+            <span class="font-mono text-xs font-bold">${isOn}</span>
+            <span class="font-mono text-[9px] text-slate-500">B${bit}</span>
+          </button>
+        `;
+      }).join('');
+      el.querySelectorAll('button').forEach((btn) => {
+        btn.addEventListener('click', () => onToggle(Number(btn.dataset.bit)));
+      });
+    }
+
+    function updateALU() {
+      const { a, b, op } = aluState;
+      let raw = 0, carry = 0, ovf = 0, rtl = '';
+      const aBin = a.toString(2).padStart(4, '0');
+      const bBin = b.toString(2).padStart(4, '0');
+
+      switch (op) {
+        case 'ADD':
+          raw = a + b;
+          carry = raw > 15 ? 1 : 0;
+          ovf = (((a & 8) === (b & 8)) && ((raw & 8) !== (a & 8))) ? 1 : 0;
+          rtl = `assign {carry, Y} = A + B; // 4'b${aBin} + 4'b${bBin}`;
+          break;
+        case 'SUB':
+          raw = (a - b) & 15;
+          carry = a < b ? 1 : 0;
+          ovf = (((a & 8) !== (b & 8)) && ((raw & 8) !== (a & 8))) ? 1 : 0;
+          rtl = `assign {borrow, Y} = A - B; // 4'b${aBin} - 4'b${bBin}`;
+          break;
+        case 'AND':
+          raw = a & b;
+          rtl = `assign Y = A & B; // 4'b${aBin} & 4'b${bBin}`;
+          break;
+        case 'OR':
+          raw = a | b;
+          rtl = `assign Y = A | B; // 4'b${aBin} | 4'b${bBin}`;
+          break;
+        case 'XOR':
+          raw = a ^ b;
+          rtl = `assign Y = A ^ B; // 4'b${aBin} ^ 4'b${bBin}`;
+          break;
+        case 'NAND':
+          raw = (~(a & b)) & 15;
+          rtl = `assign Y = ~(A & B); // ~(4'b${aBin} & 4'b${bBin})`;
+          break;
+        case 'SHL':
+          carry = (a >> 3) & 1;
+          raw = (a << 1) & 15;
+          rtl = `assign {carry, Y} = {A, 1'b0}; // 4'b${aBin} << 1`;
+          break;
+        case 'SHR':
+          carry = a & 1;
+          raw = a >> 1;
+          rtl = `assign {Y, carry} = {1'b0, A}; // 4'b${aBin} >> 1`;
+          break;
+      }
+
+      const y = raw & 15;
+      const zero = y === 0 ? 1 : 0;
+      const yBin = y.toString(2).padStart(4, '0');
+
+      renderAluSwitches('alu-switches-a', a, 'led-on-cyan', (bit) => {
+        aluState.a ^= (1 << bit);
+        updateALU();
+      });
+      renderAluSwitches('alu-switches-b', b, 'led-on-emerald', (bit) => {
+        aluState.b ^= (1 << bit);
+        updateALU();
+      });
+
+      document.getElementById('alu-a-readout').textContent = `DEC: ${a} • HEX: 0x${a.toString(16).toUpperCase()}`;
+      document.getElementById('alu-b-readout').textContent = `DEC: ${b} • HEX: 0x${b.toString(16).toUpperCase()}`;
+      document.getElementById('alu-y-readout').textContent = `BIN: ${yBin} • DEC: ${y} • 0x${y.toString(16).toUpperCase()}`;
+      document.getElementById('alu-verilog-code').textContent = rtl;
+
+      const ledsEl = document.getElementById('alu-output-leds');
+      ledsEl.innerHTML = [3, 2, 1, 0].map((bit) => {
+        const on = (y >> bit) & 1;
+        return `
+          <div class="flex flex-col items-center gap-2 p-3 rounded-xl bg-obsidian-900 border border-slate-800">
+            <span class="w-4 h-4 rounded-full ${on ? 'led-on-cyan' : 'led-off'} transition-all"></span>
+            <span class="font-mono text-xs font-bold ${on ? 'text-cyan-300' : 'text-slate-500'}">${on}</span>
+            <span class="font-mono text-[9px] text-slate-500">Y${bit}</span>
+          </div>
+        `;
+      }).join('');
+
+      document.getElementById('flag-carry-led').className = `w-3.5 h-3.5 rounded-full transition-all ${carry ? 'led-on-amber' : 'led-off'}`;
+      document.getElementById('flag-zero-led').className = `w-3.5 h-3.5 rounded-full transition-all ${zero ? 'led-on-emerald' : 'led-off'}`;
+      document.getElementById('flag-ovf-led').className = `w-3.5 h-3.5 rounded-full transition-all ${ovf ? 'led-on-amber' : 'led-off'}`;
+    }
+
+    /* -------------------------------------------------------------------
+     * 5. LIVE 180nm GPDK CMOS OSCILLOSCOPE CANVAS
+     * ------------------------------------------------------------------- */
+    let scopeFreqMHz = 100;
+    function initOscilloscope() {
+      const canvas = document.getElementById('scope-canvas');
+      if (!canvas) return;
+      const ctx = canvas.getContext('2d');
+      let phase = 0;
+
+      function resize() {
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        const rect = canvas.getBoundingClientRect();
+        canvas.width = rect.width * dpr;
+        canvas.height = rect.height * dpr;
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      }
+      resize();
+      window.addEventListener('resize', resize);
+
+      const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+      function draw() {
+        if (!document.hidden) {
+          const w = canvas.getBoundingClientRect().width;
+          const h = canvas.getBoundingClientRect().height;
+          ctx.clearRect(0, 0, w, h);
+
+          // Grid lines
+          ctx.strokeStyle = 'rgba(51, 65, 85, 0.35)';
+          ctx.lineWidth = 0.7;
+          for (let x = 0; x < w; x += 36) {
+            ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, h); ctx.stroke();
+          }
+          for (let y = 0; y < h; y += 36) {
+            ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(w, y); ctx.stroke();
+          }
+
+          // Vth ~900mV reference dashed line
+          const midY = h * 0.56;
+          ctx.save();
+          ctx.setLineDash([4, 4]);
+          ctx.strokeStyle = 'rgba(245, 158, 11, 0.55)';
+          ctx.lineWidth = 1;
+          ctx.beginPath(); ctx.moveTo(0, midY); ctx.lineTo(w, midY); ctx.stroke();
+          ctx.restore();
+
+          // Frequency scaling parameters
+          const cycles = scopeFreqMHz === 100 ? 2.2 : scopeFreqMHz === 500 ? 4.2 : 6.4;
+          const speed = scopeFreqMHz === 100 ? 0.028 : scopeFreqMHz === 500 ? 0.052 : 0.085;
+          const steepness = scopeFreqMHz === 100 ? 10 : scopeFreqMHz === 500 ? 6.5 : 4.2;
+          const overshoot = scopeFreqMHz === 1000 ? 0.14 : scopeFreqMHz === 500 ? 0.05 : 0;
+          const amp = h * 0.27;
+
+          // VIN (CLK) Cyan
+          ctx.strokeStyle = '#00e5ff';
+          ctx.lineWidth = 1.8;
+          ctx.beginPath();
+          for (let x = 0; x <= w; x += 2) {
+            const t = (x / w) * Math.PI * 2 * cycles + phase;
+            const sq = Math.tanh(Math.sin(t) * 14);
+            const y = midY - sq * amp;
+            if (x === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+          }
+          ctx.stroke();
+
+          // VOUT (Inverted CMOS response with capacitive load lag & high-freq overshoot)
+          ctx.strokeStyle = '#10b981';
+          ctx.lineWidth = 2.1;
+          ctx.beginPath();
+          for (let x = 0; x <= w; x += 2) {
+            const t = (x / w) * Math.PI * 2 * cycles + phase - 0.18;
+            const s = Math.sin(t);
+            const inv = -Math.tanh(s * steepness);
+            const ring = overshoot * Math.sin(t * 3) * Math.exp(-Math.abs(s) * 2.5);
+            const y = midY - (inv + ring) * amp;
+            if (x === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+          }
+          ctx.stroke();
+
+          if (!reduced) phase += speed;
+        }
+        requestAnimationFrame(draw);
+      }
+      requestAnimationFrame(draw);
+    }
+
+    /* -------------------------------------------------------------------
+     * 6. INTERACTIVE HTML5 CANVAS PCB CIRCUIT BACKGROUND
+     * ------------------------------------------------------------------- */
+    function initPcbBackground() {
+      const canvas = document.getElementById('pcb-canvas');
+      if (!canvas) return;
+      const ctx = canvas.getContext('2d');
+      const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      let width = 0, height = 0;
+      let mouse = { x: -999, y: -999 };
+      let traces = [];
+
+      function buildTraces() {
+        traces = [];
+        const count = Math.min(26, Math.max(12, Math.floor(width / 65)));
+        for (let i = 0; i < count; i++) {
+          const x1 = Math.random() * width;
+          const y1 = Math.random() * height;
+          const seg1 = 60 + Math.random() * 140;
+          const dir = Math.random() > 0.5 ? 1 : -1;
+          const x2 = x1 + seg1 * dir;
+          const y2 = y1;
+          const diag = 40 + Math.random() * 70;
+          const x3 = x2 + diag * dir;
+          const y3 = y2 + diag * (Math.random() > 0.5 ? 1 : -1);
+          traces.push({
+            pts: [{ x: x1, y: y1 }, { x: x2, y: y2 }, { x: x3, y: y3 }],
+            t: Math.random(),
+            speed: 0.002 + Math.random() * 0.004,
+          });
+        }
+      }
+
+      function resize() {
+        const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
+        width = window.innerWidth;
+        height = window.innerHeight;
+        canvas.width = width * dpr;
+        canvas.height = height * dpr;
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        buildTraces();
+      }
+      resize();
+      window.addEventListener('resize', resize);
+      window.addEventListener('mousemove', (e) => { mouse.x = e.clientX; mouse.y = e.clientY; }, { passive: true });
+
+      function draw() {
+        if (!document.hidden) {
+          ctx.clearRect(0, 0, width, height);
+          const isDark = document.documentElement.classList.contains('dark');
+          const lineBase = isDark ? 'rgba(0, 229, 255, 0.09)' : 'rgba(2, 132, 199, 0.09)';
+          const padBase = isDark ? 'rgba(16, 185, 129, 0.20)' : 'rgba(16, 185, 129, 0.22)';
+          const pulseColor = isDark ? '#00e5ff' : '#0284c7';
+
+          for (const tr of traces) {
+            const [p0, p1, p2] = tr.pts;
+            const dist = Math.hypot(mouse.x - p1.x, mouse.y - p1.y);
+            const boost = dist < 180 ? (1 - dist / 180) * 0.22 : 0;
+
+            ctx.strokeStyle = boost > 0 ? `rgba(0, 229, 255, ${0.12 + boost})` : lineBase;
+            ctx.lineWidth = 1.1;
+            ctx.beginPath();
+            ctx.moveTo(p0.x, p0.y);
+            ctx.lineTo(p1.x, p1.y);
+            ctx.lineTo(p2.x, p2.y);
+            ctx.stroke();
+
+            // Solder pads
+            ctx.fillStyle = padBase;
+            ctx.beginPath(); ctx.arc(p0.x, p0.y, 2.2, 0, Math.PI * 2); ctx.fill();
+            ctx.beginPath(); ctx.arc(p2.x, p2.y, 2.2, 0, Math.PI * 2); ctx.fill();
+
+            // Animated signal packet
+            if (!reduced) {
+              tr.t = (tr.t + tr.speed) % 1;
+              let px, py;
+              if (tr.t < 0.5) {
+                const u = tr.t * 2;
+                px = p0.x + (p1.x - p0.x) * u;
+                py = p0.y + (p1.y - p0.y) * u;
+              } else {
+                const u = (tr.t - 0.5) * 2;
+                px = p1.x + (p2.x - p1.x) * u;
+                py = p1.y + (p2.y - p1.y) * u;
+              }
+              ctx.fillStyle = pulseColor;
+              ctx.beginPath();
+              ctx.arc(px, py, 2.1, 0, Math.PI * 2);
+              ctx.fill();
+            }
+          }
+        }
+        requestAnimationFrame(draw);
+      }
+      requestAnimationFrame(draw);
+    }
+
+    /* -------------------------------------------------------------------
+     * 7. SPOTLIGHT & 3D TILT CARDS
+     * ------------------------------------------------------------------- */
+    function bindTiltCards() {
+      if (window.matchMedia('(pointer: coarse)').matches || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+      document.querySelectorAll('.tilt-card').forEach((card) => {
+        if (card.dataset.tiltBound) return;
+        card.dataset.tiltBound = '1';
+        card.addEventListener('mousemove', (e) => {
+          const rect = card.getBoundingClientRect();
+          const x = e.clientX - rect.left;
+          const y = e.clientY - rect.top;
+          card.style.setProperty('--mx', `${x}px`);
+          card.style.setProperty('--my', `${y}px`);
+          const rx = ((y / rect.height) - 0.5) * -5;
+          const ry = ((x / rect.width) - 0.5) * 5;
+          card.style.transform = `perspective(900px) rotateX(${rx}deg) rotateY(${ry}deg)`;
+        });
+        card.addEventListener('mouseleave', () => {
+          card.style.transform = '';
+        });
+      });
+    }
+
+    /* -------------------------------------------------------------------
+     * 8. TYPEWRITER, COUNTERS, SCROLLSPY & INIT
+     * ------------------------------------------------------------------- */
+    function initTypewriter() {
+      const el = document.getElementById('typewriter-text');
+      if (!el) return;
+      const phrases = [
+        'VLSI & Analog/Digital IC Design',
+        'Embedded Systems & IoT Prototyping',
+        'IIT Bhubaneswar Research Intern',
+        'GATE 2026 Qualified · 500+ DSA Solved',
+      ];
+      if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        el.textContent = phrases[0];
+        return;
+      }
+      let pIdx = 0, cIdx = phrases[0].length, deleting = true;
+      function tick() {
+        const current = phrases[pIdx];
+        if (deleting) {
+          cIdx--;
+          el.textContent = current.slice(0, cIdx);
+          if (cIdx <= 0) { deleting = false; pIdx = (pIdx + 1) % phrases.length; setTimeout(tick, 350); return; }
+          setTimeout(tick, 34);
+        } else {
+          cIdx++;
+          el.textContent = current.slice(0, cIdx);
+          if (cIdx >= current.length) { deleting = true; setTimeout(tick, 2000); return; }
+          setTimeout(tick, 58);
+        }
+      }
+      setTimeout(tick, 2000);
+    }
+
+    function animateCounter(el) {
+      if (el.dataset.counted) return;
+      el.dataset.counted = '1';
+      const target = parseFloat(el.dataset.target);
+      const decimals = parseInt(el.dataset.decimals || '0', 10);
+      const duration = 1100;
+      const start = performance.now();
+      function step(now) {
+        const p = Math.min(1, (now - start) / duration);
+        const eased = 1 - Math.pow(1 - p, 3);
+        el.textContent = (target * eased).toFixed(decimals);
+        if (p < 1) requestAnimationFrame(step);
+        else el.textContent = target.toFixed(decimals);
+      }
+      requestAnimationFrame(step);
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      // Theme init
+      try {
+        if (localStorage.getItem('amr-theme') === 'light') {
+          document.documentElement.classList.remove('dark');
+        }
+      } catch (e) {}
+
+      document.getElementById('theme-toggle')?.addEventListener('click', () => {
+        const isDark = document.documentElement.classList.toggle('dark');
+        try { localStorage.setItem('amr-theme', isDark ? 'dark' : 'light'); } catch (e) {}
+        showToast(isDark ? 'Obsidian Dark Mode' : 'Crisp Light Mode');
+      });
+
+      // Mobile menu
+      const mBtn = document.getElementById('mobile-menu-btn');
+      const mMenu = document.getElementById('mobile-menu');
+      const mOpen = document.getElementById('mobile-icon-open');
+      const mClose = document.getElementById('mobile-icon-close');
+      mBtn?.addEventListener('click', () => {
+        const hidden = mMenu.classList.toggle('hidden');
+        mBtn.setAttribute('aria-expanded', String(!hidden));
+        mOpen.classList.toggle('hidden', !hidden);
+        mClose.classList.toggle('hidden', hidden);
+      });
+      document.querySelectorAll('.mobile-nav-link').forEach((l) => l.addEventListener('click', () => {
+        mMenu.classList.add('hidden');
+        mOpen.classList.remove('hidden');
+        mClose.classList.add('hidden');
+      }));
+
+      // Scope frequency buttons
+      document.querySelectorAll('.scope-freq-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          scopeFreqMHz = Number(btn.dataset.freq);
+          document.querySelectorAll('.scope-freq-btn').forEach((b) => {
+            const active = b === btn;
+            b.className = active
+              ? 'scope-freq-btn px-2.5 py-1 rounded-lg font-mono text-[11px] font-semibold bg-cyan-400 text-obsidian-950 shadow-[0_0_12px_rgba(0,229,255,0.4)] transition-all'
+              : 'scope-freq-btn px-2.5 py-1 rounded-lg font-mono text-[11px] font-semibold bg-slate-200/70 dark:bg-obsidian-900 text-slate-700 dark:text-slate-300 border border-slate-300 dark:border-slate-700 hover:border-cyan-400 transition-all';
+          });
+          document.getElementById('scope-overshoot-badge')?.classList.toggle('hidden', scopeFreqMHz < 1000);
+        });
+      });
+
+      // Project filters
+      document.querySelectorAll('.project-filter-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const cat = btn.dataset.projectFilter;
+          document.querySelectorAll('.project-filter-btn').forEach((b) => {
+            const active = b === btn;
+            b.className = active
+              ? 'project-filter-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-cyan-400 text-obsidian-950 shadow-[0_0_16px_rgba(0,229,255,0.3)] transition-all'
+              : 'project-filter-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold glass-card text-slate-700 dark:text-slate-300 hover:border-cyan-400 transition-all';
+          });
+          document.querySelectorAll('.project-card').forEach((c) => {
+            c.classList.toggle('hidden', cat !== 'all' && c.dataset.projectCat !== cat);
+          });
+        });
+      });
+
+      // ALU opcode buttons & reset/random
+      document.querySelectorAll('.alu-op-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          aluState.op = btn.dataset.op;
+          document.querySelectorAll('.alu-op-btn').forEach((b) => {
+            b.className = b === btn
+              ? 'alu-op-btn px-2.5 py-2 rounded-xl font-mono text-xs font-bold bg-cyan-400 text-obsidian-950'
+              : 'alu-op-btn px-2.5 py-2 rounded-xl font-mono text-xs font-bold bg-white dark:bg-obsidian-850 border border-slate-300 dark:border-slate-700 text-slate-700 dark:text-slate-200';
+          });
+          updateALU();
+        });
+      });
+      document.getElementById('alu-random-btn')?.addEventListener('click', () => {
+        aluState.a = Math.floor(Math.random() * 16);
+        aluState.b = Math.floor(Math.random() * 16);
+        updateALU();
+      });
+      document.getElementById('alu-reset-btn')?.addEventListener('click', () => {
+        aluState.a = 0; aluState.b = 0; updateALU();
+      });
+
+      // Document vault filters & live search
+      document.querySelectorAll('.doc-filter-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          activeDocFilter = btn.dataset.docFilter;
+          document.querySelectorAll('.doc-filter-btn').forEach((b) => {
+            const active = b === btn;
+            b.className = active
+              ? 'doc-filter-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-cyan-400 text-obsidian-950 shadow-[0_0_16px_rgba(0,229,255,0.3)] transition-all'
+              : 'doc-filter-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold glass-card text-slate-700 dark:text-slate-300 hover:border-cyan-400 transition-all';
+          });
+          renderDocuments();
+        });
+      });
+      document.getElementById('doc-search-input')?.addEventListener('input', (e) => {
+        docSearchQuery = e.target.value;
+        renderDocuments();
+      });
+
+      // Modal controls & keyboard navigation
+      document.getElementById('modal-close-btn')?.addEventListener('click', closeDocModal);
+      document.getElementById('modal-prev-btn')?.addEventListener('click', () => {
+        openDocModalByIndex((currentModalIdx - 1 + PREVIEWABLE_DOCS.length) % PREVIEWABLE_DOCS.length);
+      });
+      document.getElementById('modal-next-btn')?.addEventListener('click', () => {
+        openDocModalByIndex((currentModalIdx + 1) % PREVIEWABLE_DOCS.length);
+      });
+      document.getElementById('doc-modal')?.addEventListener('click', (e) => {
+        if (e.target.id === 'doc-modal') closeDocModal();
+      });
+      document.addEventListener('keydown', (e) => {
+        const modal = document.getElementById('doc-modal');
+        if (!modal || modal.classList.contains('hidden')) return;
+        if (e.key === 'Escape') closeDocModal();
+        else if (e.key === 'ArrowLeft') openDocModalByIndex((currentModalIdx - 1 + PREVIEWABLE_DOCS.length) % PREVIEWABLE_DOCS.length);
+        else if (e.key === 'ArrowRight') openDocModalByIndex((currentModalIdx + 1) % PREVIEWABLE_DOCS.length);
+      });
+
+      // Contact form
+      document.getElementById('contact-form')?.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const name = document.getElementById('contact-name').value.trim();
+        const email = document.getElementById('contact-email').value.trim();
+        const subject = document.getElementById('contact-subject').value.trim();
+        const message = document.getElementById('contact-message').value.trim();
+        window.location.href = `mailto:alupanamuralireddy@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(`From: ${name} (${email})\n\n${message}`)}`;
+        showToast('Opening email client...');
+      });
+      document.getElementById('copy-message-btn')?.addEventListener('click', () => {
+        const name = document.getElementById('contact-name').value.trim();
+        const email = document.getElementById('contact-email').value.trim();
+        const subject = document.getElementById('contact-subject').value.trim();
+        const message = document.getElementById('contact-message').value.trim();
+        if (!message) { showToast('Enter a message first.'); return; }
+        copyText(`To: alupanamuralireddy@gmail.com\nFrom: ${name} (${email})\nSubject: ${subject}\n\n${message}`, 'Message copied to clipboard!');
+      });
+
+      // Scroll Progress Bus & Back-to-Top Ring
+      const progressBar = document.getElementById('scroll-progress-bar');
+      const bttBtn = document.getElementById('back-to-top');
+      const bttRing = document.getElementById('btt-ring');
+      const circumference = 125.66;
+
+      window.addEventListener('scroll', () => {
+        const scrollTop = window.scrollY;
+        const maxScroll = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+        const pct = Math.min(1, scrollTop / maxScroll);
+        if (progressBar) progressBar.style.width = `${pct * 100}%`;
+        if (bttRing) bttRing.style.strokeDashoffset = String(circumference * (1 - pct));
+        if (bttBtn) {
+          const show = scrollTop > 360;
+          bttBtn.classList.toggle('opacity-0', !show);
+          bttBtn.classList.toggle('pointer-events-none', !show);
+          bttBtn.classList.toggle('translate-y-3', !show);
+        }
+      }, { passive: true });
+
+      bttBtn?.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+
+      // Scrollspy + Reveal + Counters + Skill Bars via IntersectionObserver
+      if ('IntersectionObserver' in window) {
+        const revealObs = new IntersectionObserver((entries, obs) => {
+          entries.forEach((entry) => {
+            if (!entry.isIntersecting) return;
+            entry.target.classList.add('is-visible');
+            entry.target.querySelectorAll('.counter').forEach(animateCounter);
+            entry.target.querySelectorAll('.skill-bar-fill').forEach((bar) => {
+              bar.style.width = bar.dataset.width;
+            });
+            obs.unobserve(entry.target);
+          });
+        }, { threshold: 0.12 });
+        document.querySelectorAll('.reveal').forEach((el) => revealObs.observe(el));
+
+        const navLinks = document.querySelectorAll('.nav-link');
+        const spyObs = new IntersectionObserver((entries) => {
+          entries.forEach((entry) => {
+            if (!entry.isIntersecting) return;
+            const id = entry.target.id;
+            navLinks.forEach((link) => {
+              const active = link.dataset.nav === id;
+              link.classList.toggle('text-cyan-600', active);
+              link.classList.toggle('dark:text-cyan-300', active);
+              link.classList.toggle('bg-cyan-500/10', active);
+            });
+          });
+        }, { rootMargin: '-40% 0px -55% 0px' });
+        document.querySelectorAll('section[id]').forEach((sec) => spyObs.observe(sec));
+      } else {
+        document.querySelectorAll('.reveal').forEach((el) => el.classList.add('is-visible'));
+        document.querySelectorAll('.skill-bar-fill').forEach((b) => { b.style.width = b.dataset.width; });
+      }
+
+      // Initialize interactive systems
+      renderDocuments();
+      updateALU();
+      initTypewriter();
+      initOscilloscope();
+      initPcbBackground();
+      bindTiltCards();
+      if (window.lucide) window.lucide.createIcons();
+      document.getElementById('footer-year').textContent = String(new Date().getFullYear());
+    });
+  </script>
+</body>
+</html>
