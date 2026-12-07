@@ -482,20 +482,13 @@
     <!-- =================================================================== -->
     <section aria-label="Key Engineering Metrics" class="py-6 sm:py-8">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div class="grid grid-cols-2 lg:grid-cols-4 gap-4">
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
           <!-- Metric 1 -->
           <div class="reveal reveal-scale glass-card tilt-card rounded-2xl p-5 text-center border-cyan-500/20">
             <p class="font-display font-bold text-3xl sm:text-4xl text-cyan-600 dark:text-cyan-400">
               <span class="counter" data-target="8.87" data-decimals="2">0.00</span><span class="text-lg font-mono text-slate-500 dark:text-slate-400">/10</span>
             </p>
             <p class="font-mono text-xs uppercase tracking-wider text-slate-600 dark:text-slate-300 mt-1.5">B.Tech ECE CGPA</p>
-          </div>
-          <!-- Metric 2 -->
-          <div class="reveal reveal-scale glass-card tilt-card rounded-2xl p-5 text-center border-emerald-500/20" style="transition-delay: 80ms;">
-            <p class="font-display font-bold text-3xl sm:text-4xl text-emerald-600 dark:text-emerald-400">
-              <span class="counter" data-target="500" data-decimals="0">0</span>+
-            </p>
-            <p class="font-mono text-xs uppercase tracking-wider text-slate-600 dark:text-slate-300 mt-1.5">DSA Problems Solved</p>
           </div>
           <!-- Metric 3 -->
           <div class="reveal reveal-scale glass-card tilt-card rounded-2xl p-5 text-center border-amber-500/20" style="transition-delay: 160ms;">
@@ -624,12 +617,11 @@
             <button type="button" data-project-filter="all" class="project-filter-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-cyan-400 text-obsidian-950 shadow-[0_0_16px_rgba(0,229,255,0.3)] transition-all">All</button>
             <button type="button" data-project-filter="vlsi" class="project-filter-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold glass-card text-slate-700 dark:text-slate-300 hover:border-cyan-400 transition-all">VLSI &amp; Hardware</button>
             <button type="button" data-project-filter="embedded" class="project-filter-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold glass-card text-slate-700 dark:text-slate-300 hover:border-emerald-400 transition-all">Embedded &amp; IoT</button>
-            <button type="button" data-project-filter="software" class="project-filter-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold glass-card text-slate-700 dark:text-slate-300 hover:border-amber-400 transition-all">Software &amp; DSA</button>
           </div>
         </div>
 
-        <!-- 4 Project Cards -->
-        <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-12">
+        <!-- 3 Project Cards -->
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-6 mb-12">
           <!-- Project 1 -->
           <article data-project-cat="vlsi" class="project-card reveal glass-card tilt-card flex flex-col rounded-3xl p-6 sm:p-7 shadow-lg hover:border-cyan-400/60">
             <div class="flex items-center justify-between gap-2 mb-3">
@@ -687,32 +679,6 @@
               <span class="px-2.5 py-1 rounded-md bg-slate-100 dark:bg-obsidian-900 border border-slate-200 dark:border-slate-700">Ultrasonic Sensor</span>
               <span class="px-2.5 py-1 rounded-md bg-slate-100 dark:bg-obsidian-900 border border-slate-200 dark:border-slate-700">Servo Motor</span>
               <span class="px-2.5 py-1 rounded-md bg-slate-100 dark:bg-obsidian-900 border border-slate-200 dark:border-slate-700">L298N</span>
-            </div>
-          </article>
-
-          <!-- Project 4 -->
-          <article data-project-cat="software" class="project-card reveal glass-card tilt-card flex flex-col rounded-3xl p-6 sm:p-7 shadow-lg hover:border-amber-400/60">
-            <div class="flex items-center justify-between gap-2 mb-3">
-              <span class="px-3 py-1 rounded-lg bg-amber-500/15 text-amber-800 dark:text-amber-300 font-mono text-xs font-semibold">Software &amp; DSA</span>
-              <span class="font-mono text-xs text-slate-500 dark:text-slate-400">2023 &ndash; Present</span>
-            </div>
-            <h3 class="font-display font-bold text-xl text-slate-900 dark:text-white">Algorithmic Problem-Solving Portfolio</h3>
-            <p class="mt-2.5 text-sm text-slate-600 dark:text-slate-300 leading-relaxed flex-1">
-              500+ algorithmic problems solved across LeetCode (<span class="font-mono">amr143india</span>) and CodeChef focusing on time/space optimization and edge-case debugging.
-            </p>
-            <div class="flex flex-wrap items-center gap-2 mt-4">
-              <a href="https://leetcode.com/u/amr143india/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold bg-amber-500/15 text-amber-800 dark:text-amber-300 border border-amber-500/30 hover:bg-amber-500/25">
-                <i data-lucide="terminal" class="w-3.5 h-3.5"></i> LeetCode
-              </a>
-              <a href="https://github.com/amr-git555" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-200/80 dark:bg-obsidian-900 text-slate-800 dark:text-slate-200 border border-slate-300 dark:border-slate-700 hover:border-cyan-400">
-                <i data-lucide="github" class="w-3.5 h-3.5"></i> GitHub
-              </a>
-            </div>
-            <div class="flex flex-wrap gap-2 mt-4 pt-4 border-t border-slate-200/70 dark:border-slate-700/70 font-mono text-[11px]">
-              <span class="px-2.5 py-1 rounded-md bg-slate-100 dark:bg-obsidian-900 border border-slate-200 dark:border-slate-700">C++</span>
-              <span class="px-2.5 py-1 rounded-md bg-slate-100 dark:bg-obsidian-900 border border-slate-200 dark:border-slate-700">STL</span>
-              <span class="px-2.5 py-1 rounded-md bg-slate-100 dark:bg-obsidian-900 border border-slate-200 dark:border-slate-700">Python</span>
-              <span class="px-2.5 py-1 rounded-md bg-slate-100 dark:bg-obsidian-900 border border-slate-200 dark:border-slate-700">DSA</span>
             </div>
           </article>
         </div>
@@ -1825,7 +1791,7 @@
         'VLSI & Analog/Digital IC Design',
         'Embedded Systems & IoT Prototyping',
         'IIT Bhubaneswar Research Intern',
-        'GATE 2026 Qualified · 500+ DSA Solved',
+        'GATE 2026 Qualified (ECE)',
       ];
       if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
         el.textContent = phrases[0];
